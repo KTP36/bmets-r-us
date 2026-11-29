@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const base=process.env.TEST_BASE_URL||'https://medskillbuilder.com';
+const names=['appointment-scheduling','billing','reimbursement','front-office'];
+(async()=>{const browser=await chromium.launch();let failures=0,passed=0;fs.mkdirSync('test-results',{recursive:true});
+for(const width of [1280,390])for(const name of names){const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await context.route('**/*',r=>{const q=r.request();return ['GET','HEAD'].includes(q.method())&&new URL(q.url()).origin===new URL(base).origin&&!new URL(q.url()).pathname.startsWith('/api/')?r.continue():r.abort()});const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));const id=`ma-${name}-${width}`;try{
+let response=await p.goto(base+'/medical-assistant-learning-path.html',{waitUntil:'domcontentloaded'});assert(response.ok());await p.locator(`#administrative-skills a[href="/medical-assistant-${name}.html"]`).click();await p.waitForURL(`**/medical-assistant-${name}.html`);const front=name==='front-office';
+async function answer(a){await p.locator(`input[name=answer][value="${a}"]`).check();await p.locator('#q button[type=submit]').click()}
+if(!front){for(let i=0;i<6;i++)await p.locator('#next').click();for(let i=0;i<6;i++){const a=await p.evaluate(()=>cases[s.i][4]);if(i===0){await answer((a+1)%4);assert(await p.locator('#feedback .bad').isVisible())}await answer(a);assert(await p.locator('#feedback .good').isVisible());await p.locator('#next').click()}}
+for(let i=0;i<(front?12:6);i++){const a=await p.evaluate(front=>front?cases[s.answers.length][5]:cases[s.i+6][4],front);await answer(i===0?(a+1)%4:a);assert(await p.locator(`#feedback .${i===0?'bad':'good'}`).isVisible());if(i===0&&front){await p.reload();assert(await p.locator('#feedback .bad').isVisible())}await p.locator('#next').click();if(i===0)await p.reload();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow')}
+assert.match(await p.locator('#stage').innerText(),/Competency achieved/);assert((await p.locator('#stage').innerText()).includes(front?'11/12':'5/6'));await p.reload();assert.match(await p.locator('#stage').innerText(),/Competency achieved/);await p.locator('#retry').click();assert(await p.locator('#q').isVisible());assert.deepEqual(errors,[]);passed++;console.log('PASS',id);
+}catch(e){failures++;console.error('FAIL',id,e.message);await p.screenshot({path:`test-results/${id}.png`,fullPage:true}).catch(()=>{})}finally{await context.close()}}
+await browser.close();console.log(`${passed} passed, ${failures} failed`);process.exitCode=failures?1:0;})().catch(e=>{console.error(e);process.exitCode=1});
