@@ -1,6 +1,6 @@
 export const abgQuestions = [
   {
-    question: "A patient has a pH of 7.30 and a PaCO2 of 50 mmHg. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.30 and a PaCO2 of 50 mmHg. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -11,7 +11,7 @@ export const abgQuestions = [
     explanation: "The pH is low, showing acidosis, and the PaCO2 is high, pointing to a respiratory cause."
   },
   {
-    question: "A patient has a pH of 7.48 and a PaCO2 of 30 mmHg. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.48 and a PaCO2 of 30 mmHg. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -22,7 +22,7 @@ export const abgQuestions = [
     explanation: "The pH is high, showing alkalosis, and the PaCO2 is low, pointing to a respiratory cause."
   },
   {
-    question: "A patient has a pH of 7.28 and an HCO3 of 18 mEq/L. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.28 and an HCO3 of 18 mEq/L. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -33,7 +33,7 @@ export const abgQuestions = [
     explanation: "The pH is low, showing acidosis, and the bicarbonate is low, pointing to a metabolic cause."
   },
   {
-    question: "A patient has a pH of 7.50 and an HCO3 of 30 mEq/L. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.50 and an HCO3 of 30 mEq/L. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -74,14 +74,14 @@ export const abgQuestions = [
     explanation: "The normal bicarbonate range is 22 to 26 mEq/L."
   },
   {
-    question: "A pH below 7.35 indicates:",
-    options: ["Alkalosis", "Acidosis", "Compensation", "Normal balance"],
+    question: "What term describes an arterial pH below 7.35?",
+    options: ["Alkalemia", "Acidemia", "Compensation", "Normal balance"],
     answer: 1,
-    explanation: "A pH below 7.35 indicates acidosis."
+    explanation: "A pH below 7.35 is acidemia. Acidosis is a process that tends to lower pH."
   }
   ,
   {
-    question: "A patient has a pH of 7.32 and a PaCO2 of 48 mmHg. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.32 and a PaCO2 of 48 mmHg. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -92,7 +92,7 @@ export const abgQuestions = [
     explanation: "The pH is low, showing acidosis, and the PaCO2 is elevated, pointing to a respiratory cause."
   },
   {
-    question: "A patient has a pH of 7.49 and a PaCO2 of 32 mmHg. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.49 and a PaCO2 of 32 mmHg. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -103,7 +103,7 @@ export const abgQuestions = [
     explanation: "The pH is high, showing alkalosis, and the PaCO2 is low, pointing to a respiratory cause."
   },
   {
-    question: "A patient has a pH of 7.31 and an HCO3 of 20 mEq/L. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.31 and an HCO3 of 20 mEq/L. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -114,7 +114,7 @@ export const abgQuestions = [
     explanation: "The pH is low, showing acidosis, and the bicarbonate is low, pointing to a metabolic cause."
   },
   {
-    question: "A patient has a pH of 7.47 and an HCO3 of 29 mEq/L. What acid base imbalance is present?",
+    question: "A patient has a pH of 7.47 and an HCO3 of 29 mEq/L. Which primary acid-base disturbance is suggested by these values?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -128,10 +128,10 @@ export const abgQuestions = [
     question: "Which ABG value reflects how well oxygen is moving into arterial blood?",
     options: ["PaO2", "PaCO2", "HCO3", "pH"],
     answer: 0,
-    explanation: "PaO2 reflects the amount of oxygen dissolved in arterial blood."
+    explanation: "PaO2 is the partial pressure of oxygen dissolved in arterial blood; it is not total oxygen content."
   },
   {
-    question: "A PaCO2 above normal most strongly suggests:",
+    question: "A patient has acidemia and an elevated PaCO2. Which primary process is suggested?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
@@ -142,7 +142,7 @@ export const abgQuestions = [
     explanation: "An elevated PaCO2 means carbon dioxide is being retained, which points toward respiratory acidosis."
   },
   {
-    question: "An HCO3 below normal most strongly suggests:",
+    question: "A patient has acidemia and a low HCO3. Which primary process is suggested?",
     options: [
       "Respiratory acidosis",
       "Respiratory alkalosis",
