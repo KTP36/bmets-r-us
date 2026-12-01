@@ -52,7 +52,7 @@ export const cbetElectronicsQuestions = [
       "Hertz"
     ],
     answer: 2,
-    studyTip: "Current is the flow of electrons and is measured in amperes."
+    studyTip: "Electric current is the rate of flow of electric charge, measured in amperes (A). In metallic conductors, electrons carry the charge."
   },
   {
     question: "What is voltage best described as?",
@@ -250,7 +250,7 @@ export const cbetElectronicsQuestions = [
       "Whether capacitance is increasing"
     ],
     answer: 0,
-    studyTip: "Continuity testing checks whether electricity can flow through a path."
+    studyTip: "Continuity testing checks for a low-resistance path. De-energize the circuit and safely discharge stored energy before testing."
   },
   {
     question: "Which device is commonly used to view waveforms over time?",
@@ -267,11 +267,11 @@ export const cbetElectronicsQuestions = [
     question: "If a power supply output has excessive ripple, which component is a likely suspect?",
     options: [
       "Capacitor",
-      "Ground pin",
-      "Display fuse label",
-      "Cabinet screw"
+      "Input protection fuse",
+      "Output connector housing",
+      "Power switch"
     ],
     answer: 0,
-    studyTip: "A failing filter capacitor often causes ripple in DC power supplies."
+    studyTip: "A degraded filter capacitor can increase ripple, but overload, rectifier faults and regulation faults can also contribute. Confirm the cause using approved service procedures before replacing parts."
   }
 ];
