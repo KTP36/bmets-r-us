@@ -231,3 +231,119 @@ export const abgQuestions = [
     explanation: "The pH is low and the bicarbonate is low, which points to metabolic acidosis."
   }
 ];
+export const abgLevels = {
+  "Intermediate": [
+    {
+      "question": "pH 7.29, PaCO₂ 26 mmHg, HCO₃⁻ 12 mEq/L. What is the best interpretation?",
+      "options": [
+        "Metabolic acidosis with expected respiratory compensation",
+        "Metabolic acidosis with respiratory acidosis",
+        "Primary respiratory alkalosis",
+        "Metabolic alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "Winter’s formula: 1.5 × 12 + 8 = 26 ± 2 mmHg. Measured PaCO₂ matches the expected range."
+    },
+    {
+      "question": "pH 7.26, PaCO₂ 60 mmHg, HCO₃⁻ 26 mEq/L. Which pattern fits best?",
+      "options": [
+        "Acute respiratory acidosis",
+        "Chronic respiratory acidosis with expected compensation",
+        "Metabolic acidosis",
+        "Respiratory alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "In acute respiratory acidosis, HCO₃⁻ rises about 1 mEq/L per 10 mmHg PaCO₂ increase. Expected HCO₃⁻ is about 26."
+    },
+    {
+      "question": "pH 7.35, PaCO₂ 60 mmHg, HCO₃⁻ 32 mEq/L. Which pattern fits best?",
+      "options": [
+        "Chronic respiratory acidosis with expected compensation",
+        "Acute respiratory acidosis without compensation",
+        "Primary metabolic acidosis",
+        "Primary respiratory alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "Chronic respiratory acidosis raises HCO₃⁻ about 3–4 mEq/L per 10 mmHg PaCO₂ increase. The pattern fits chronic compensation; history is needed to establish duration."
+    },
+    {
+      "question": "pH 7.49, PaCO₂ 49 mmHg, HCO₃⁻ 36 mEq/L. Which pattern fits best?",
+      "options": [
+        "Metabolic alkalosis with expected respiratory compensation",
+        "Respiratory acidosis alone",
+        "Metabolic acidosis",
+        "Respiratory alkalosis alone"
+      ],
+      "answer": 0,
+      "explanation": "Expected PaCO₂ is approximately 40 + 0.7 × (36 − 24) = 48.4 mmHg. The measured value is consistent with compensation."
+    },
+    {
+      "question": "pH 7.49, PaCO₂ 30 mmHg, HCO₃⁻ 22 mEq/L. Which pattern fits best?",
+      "options": [
+        "Acute respiratory alkalosis",
+        "Chronic respiratory alkalosis with expected compensation",
+        "Metabolic alkalosis alone",
+        "Metabolic acidosis alone"
+      ],
+      "answer": 0,
+      "explanation": "Acute respiratory alkalosis lowers HCO₃⁻ about 2 mEq/L per 10 mmHg fall in PaCO₂."
+    }
+  ],
+  "Advanced": [
+    {
+      "question": "A patient with diabetic ketoacidosis has pH 7.10, PaCO₂ 40 mmHg, HCO₃⁻ 12 mEq/L. What is the best interpretation?",
+      "options": [
+        "Metabolic acidosis plus respiratory acidosis",
+        "Metabolic acidosis with expected compensation",
+        "Respiratory acidosis alone",
+        "Metabolic acidosis plus respiratory alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "Winter’s formula predicts PaCO₂ 26 ± 2. The measured 40 is too high, indicating an additional respiratory acidosis."
+    },
+    {
+      "question": "A patient with suspected salicylate toxicity has pH 7.40, PaCO₂ 20 mmHg, HCO₃⁻ 12 mEq/L. What is the best interpretation?",
+      "options": [
+        "Metabolic acidosis plus respiratory alkalosis",
+        "Normal acid-base status",
+        "Metabolic acidosis with expected compensation",
+        "Respiratory acidosis plus metabolic alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "Winter’s formula predicts 26 ± 2; measured PaCO₂ is lower. A normal pH does not exclude mixed disorders."
+    },
+    {
+      "question": "pH 7.62, PaCO₂ 30 mmHg, HCO₃⁻ 30 mEq/L. Which combination is present?",
+      "options": [
+        "Metabolic alkalosis plus respiratory alkalosis",
+        "Metabolic alkalosis with expected compensation",
+        "Respiratory alkalosis with expected compensation",
+        "Metabolic acidosis plus respiratory acidosis"
+      ],
+      "answer": 0,
+      "explanation": "Both elevated bicarbonate and reduced PaCO₂ raise pH. Compensation for metabolic alkalosis should increase PaCO₂, not decrease it."
+    },
+    {
+      "question": "pH 7.40, PaCO₂ 60 mmHg, HCO₃⁻ 36 mEq/L. Expected chronic respiratory compensation is HCO₃⁻ about 30–32. What else is suggested?",
+      "options": [
+        "Additional metabolic alkalosis",
+        "Additional metabolic acidosis",
+        "Additional respiratory alkalosis",
+        "No acid-base disturbance"
+      ],
+      "answer": 0,
+      "explanation": "HCO₃⁻ exceeds expected chronic compensation. The normal pH masks opposing primary disturbances."
+    },
+    {
+      "question": "A patient has sodium 140, chloride 100 and bicarbonate 12 mEq/L. What is the anion gap excluding potassium?",
+      "options": [
+        "28 mEq/L",
+        "12 mEq/L",
+        "40 mEq/L",
+        "52 mEq/L"
+      ],
+      "answer": 0,
+      "explanation": "Anion gap = Na − (Cl + HCO₃⁻) = 140 − 112 = 28. Interpret against local reference range and albumin."
+    }
+  ]
+};

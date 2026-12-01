@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { abgQuestions } from "./abgQuestions";
+import { abgQuestions, abgLevels } from "./abgQuestions";
 
 function shuffleArray(array) {
   const copy = [...array];
@@ -30,6 +30,7 @@ function shuffleQuestionSet(questionSet) {
 }
 
 export default function ABGQuiz({ onComplete }) {
+  const [level, setLevel] = useState("Beginner");
   const [questions, setQuestions] = useState(() => shuffleQuestionSet(abgQuestions));
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -46,8 +47,9 @@ export default function ABGQuiz({ onComplete }) {
 
   const missedCount = Math.max(0, questions.length - score);
 
-  const restartQuiz = () => {
-    setQuestions(shuffleQuestionSet(abgQuestions));
+  const restartQuiz = (nextLevel = level) => {
+    setLevel(nextLevel);
+    setQuestions(shuffleQuestionSet(nextLevel === "Beginner" ? abgQuestions : abgLevels[nextLevel]));
     setIndex(0);
     setScore(0);
     setAnswers({});
@@ -84,8 +86,9 @@ export default function ABGQuiz({ onComplete }) {
           </div>
 
           <h2 style={{ color: "#12355b", marginTop: 0, marginBottom: 8 }}>
-            ABG Quiz Complete
+            ABG Quiz Complete — {level}
           </h2>
+<div style={{display:"flex", flexWrap:"wrap", gap:8, justifyContent:"center", marginBottom:16}} aria-label="ABG difficulty">{["Beginner","Intermediate","Advanced"].map(name => <button key={name} type="button" aria-pressed={level === name} onClick={() => { if (name !== level && (showResults || Object.keys(answers).length === 0 || window.confirm("Change difficulty and restart practice?"))) restartQuiz(name); }} style={{padding:"10px 14px", border:"1px solid #12355b", borderRadius:12, background:level === name ? "#12355b" : "white", color:level === name ? "white" : "#12355b"}}>{name}</button>)}</div>
 
           <p style={{ color: "#4f6275", marginTop: 0, marginBottom: 20 }}>
             Great job. Review your score, practice again, or keep building your healthcare knowledge.
@@ -154,7 +157,7 @@ export default function ABGQuiz({ onComplete }) {
             }}
           >
             <button
-              onClick={restartQuiz}
+              onClick={() => restartQuiz()}
               style={{
                 padding: "12px 24px",
                 borderRadius: 999,
@@ -258,7 +261,8 @@ export default function ABGQuiz({ onComplete }) {
         }}
       >
         <div style={{ textAlign: "center", marginBottom: 20 }}>
-          <h2 style={{ color: "#12355b", marginBottom: 8 }}>ABG Quiz</h2>
+          <h2 style={{ color: "#12355b", marginBottom: 8 }}>ABG Quiz — {level}</h2>
+<div style={{display:"flex", flexWrap:"wrap", gap:8, justifyContent:"center", marginBottom:16}} aria-label="ABG difficulty">{["Beginner","Intermediate","Advanced"].map(name => <button key={name} type="button" aria-pressed={level === name} onClick={() => { if (name !== level && (showResults || Object.keys(answers).length === 0 || window.confirm("Change difficulty and restart practice?"))) restartQuiz(name); }} style={{padding:"10px 14px", border:"1px solid #12355b", borderRadius:12, background:level === name ? "#12355b" : "white", color:level === name ? "white" : "#12355b"}}>{name}</button>)}</div>
           <p style={{ color: "#4f6275", margin: 0 }}>
             Practice identifying acid base imbalances and normal ABG ranges.
           </p>
@@ -376,7 +380,7 @@ export default function ABGQuiz({ onComplete }) {
               if (!isAnswered) return;
 
               if (index + 1 === questions.length) {
-                const finalScore = score + (selected === currentQuestion.answer ? 1 : 0);
+                const finalScore = score;
                 setScore(finalScore);
                 onComplete && onComplete(finalScore, questions.length);
                 setShowResults(true);
