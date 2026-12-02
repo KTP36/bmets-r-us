@@ -1,0 +1,41 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const base=process.env.TEST_BASE_URL||'https://medskillbuilder.com';
+const results=[];
+(async()=>{
+ const browser=await chromium.launch(); fs.mkdirSync('test-results',{recursive:true});
+ async function test(name,fn,width=1280){
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  await context.route('**/*',r=>{const q=r.request(),u=new URL(q.url());return ['GET','HEAD'].includes(q.method())&&u.origin===new URL(base).origin&&!u.pathname.startsWith('/api/')?r.continue():r.abort()});
+  const p=await context.newPage();p.setDefaultTimeout(8000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  try{await fn(p);assert.deepEqual(errors,[],'Uncaught JavaScript errors');results.push({name,status:'PASS'});console.log('PASS',name)}catch(e){results.push({name,status:'FAIL',error:e.message});console.error('FAIL',name,e.message);await p.screenshot({path:`test-results/${name}.png`,fullPage:true,timeout:5000}).catch(()=>{})}finally{await context.close()}
+ }
+ async function go(p,path){const r=await p.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});assert(r?.ok(),`HTTP ${r?.status()}`)}
+ for(const path of ['browse-all-practice.html','abg-normal-values.html','abg-practice-quiz.html'])await test('abg-link-'+path,async p=>{await go(p,'/'+path);const link=p.locator('a[href="/?tab=ABGQuiz"]').first();await link.waitFor();assert(await link.isVisible());await link.click();await p.getByRole('heading',{name:'ABG Quiz — Beginner',exact:true}).waitFor()});
+ for(const width of [1280,390])for(const level of ['Beginner','Intermediate','Advanced'])await test(`abg-${level}-${width}`,async p=>{
+  await go(p,'/?tab=ABGQuiz');await p.getByRole('heading',{name:'ABG Quiz — Beginner',exact:true}).waitFor();
+  await p.locator('button[aria-pressed]').filter({hasText:new RegExp('^'+level+'$')}).click();
+  await p.getByRole('heading',{name:'ABG Quiz — '+level,exact:true}).waitFor();
+  const n=level==='Beginner'?25:5;let expected=0;
+  for(let i=0;i<n;i++){
+   await p.getByText(`Question ${i+1} / ${n}`,{exact:true}).waitFor();
+   const opts=p.getByRole('button',{name:/^[A-D]\. /});assert.equal(await opts.count(),4);
+   await opts.nth(0).click();
+   // The existing UI marks the correct answer green; compare score with that feedback.
+   const correct=await opts.nth(0).evaluate(el=>getComputedStyle(el).borderTopColor==='rgb(0, 128, 0)');expected+=Number(correct);
+   await p.getByText(`Score: ${expected}`,{exact:true}).waitFor();
+   await opts.nth(1).click();await p.getByText(`Score: ${expected}`,{exact:true}).waitFor();
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
+   await p.getByRole('button',{name:i===n-1?'Finish Quiz':'Next Question',exact:true}).click();
+  }
+  await p.getByRole('heading',{name:'ABG Quiz Complete — '+level,exact:true}).waitFor();await p.getByText(`${expected} / ${n}`,{exact:true}).waitFor();await p.getByText(`${Math.round(expected/n*100)}%`,{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Restart ABG Practice',exact:true}).click();await p.getByText(`Question 1 / ${n}`,{exact:true}).waitFor();await p.getByText('Score: 0',{exact:true}).waitFor();
+ },width);
+ for(const n of [1,2])await test('alaris-metadata-'+n,async p=>{
+  const path=`/alaris/Alaris-Mission-0${n}-Guided.html`;if(n===2)await p.addInitScript(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify({1:{complete:true,firstScore:50}})));
+  await go(p,path);assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),base+path);assert((await p.locator('meta[name=description]').getAttribute('content')).length>30);assert.doesNotMatch(await p.locator('body').innerText(),/private draft|publication rights not established|download unavailable/i);assert(await p.getByRole('link',{name:'BD Technical Support',exact:true}).count()>0);
+ });
+ await test('meter-safety',async p=>{await go(p,'/short-vs-open-circuits.html');const body=await p.locator('body').innerText();assert.match(body,/verify absence of voltage/i);assert.match(body,/discharge capacitors/i);assert.match(body,/resistance or continuity testing/i)});
+ await browser.close();fs.writeFileSync('test-results/content-summary.json',JSON.stringify(results,null,2));const failed=results.filter(r=>r.status==='FAIL').length;console.log(`${results.length-failed} passed, ${failed} failed`);process.exitCode=failed?1:0;
+})().catch(e=>{console.error(e);process.exitCode=1});
