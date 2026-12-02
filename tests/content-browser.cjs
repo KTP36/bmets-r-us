@@ -12,7 +12,7 @@ const results=[];
   try{await fn(p);assert.deepEqual(errors,[],'Uncaught JavaScript errors');results.push({name,status:'PASS'});console.log('PASS',name)}catch(e){results.push({name,status:'FAIL',error:e.message});console.error('FAIL',name,e.message);await p.screenshot({path:`test-results/${name}.png`,fullPage:true,timeout:5000}).catch(()=>{})}finally{await context.close()}
  }
  async function go(p,path){const r=await p.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});assert(r?.ok(),`HTTP ${r?.status()}`)}
- for(const path of ['browse-all-practice.html','abg-normal-values.html','abg-practice-quiz.html'])await test('abg-link-'+path,async p=>{await go(p,'/'+path);const link=p.locator('a[href="/?tab=ABGQuiz"]').first();await link.waitFor();assert(await link.isVisible());await link.click();await p.getByRole('heading',{name:'ABG Quiz — Beginner',exact:true}).waitFor()});
+ for(const path of ['browse-all-practice.html','abg-normal-values.html','abg-practice-quiz.html'])await test('abg-link-'+path,async p=>{await go(p,'/'+path);if(path==='browse-all-practice.html'){const category=p.locator('details#clinical');if(!(await category.evaluate(el=>el.open)))await category.locator('summary').click();}const link=p.locator('a[href="/?tab=ABGQuiz"]').first();await link.waitFor();assert(await link.isVisible());await link.click();await p.getByRole('heading',{name:'ABG Quiz — Beginner',exact:true}).waitFor()});
  for(const width of [1280,390])for(const level of ['Beginner','Intermediate','Advanced'])await test(`abg-${level}-${width}`,async p=>{
   await go(p,'/?tab=ABGQuiz');await p.getByRole('heading',{name:'ABG Quiz — Beginner',exact:true}).waitFor();
   await p.locator('button[aria-pressed]').filter({hasText:new RegExp('^'+level+'$')}).click();
@@ -30,12 +30,12 @@ const results=[];
    await p.getByRole('button',{name:i===n-1?'Finish Quiz':'Next Question',exact:true}).click();
   }
   await p.getByRole('heading',{name:'ABG Quiz Complete — '+level,exact:true}).waitFor();await p.getByText(`${expected} / ${n}`,{exact:true}).waitFor();await p.getByText(`${Math.round(expected/n*100)}%`,{exact:true}).waitFor();
-  await p.getByRole('button',{name:'Restart ABG Practice',exact:true}).click();await p.getByText(`Question 1 / ${n}`,{exact:true}).waitFor();await p.getByText('Score: 0',{exact:true}).waitFor();
+  const dismiss=p.getByRole('button',{name:'Maybe later',exact:true});await dismiss.waitFor({state:'visible'});await dismiss.click();await dismiss.waitFor({state:'hidden'});await p.getByRole('button',{name:'Restart ABG Practice',exact:true}).click();await p.getByText(`Question 1 / ${n}`,{exact:true}).waitFor();await p.getByText('Score: 0',{exact:true}).waitFor();
  },width);
  for(const n of [1,2])await test('alaris-metadata-'+n,async p=>{
   const path=`/alaris/Alaris-Mission-0${n}-Guided.html`;if(n===2)await p.addInitScript(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify({1:{complete:true,firstScore:50}})));
   await go(p,path);assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),base+path);assert((await p.locator('meta[name=description]').getAttribute('content')).length>30);assert.doesNotMatch(await p.locator('body').innerText(),/private draft|publication rights not established|download unavailable/i);assert(await p.getByRole('link',{name:'BD Technical Support',exact:true}).count()>0);
  });
- await test('meter-safety',async p=>{await go(p,'/short-vs-open-circuits.html');const body=await p.locator('body').innerText();assert.match(body,/verify absence of voltage/i);assert.match(body,/discharge capacitors/i);assert.match(body,/resistance or continuity testing/i)});
+ await test('meter-safety',async p=>{await go(p,'/short-vs-open-circuits.html');const summary=p.locator('summary').filter({hasText:'What would a meter tell you?'});if(!(await summary.evaluate(el=>el.parentElement.open)))await summary.click();await p.getByText('Meter safety:',{exact:true}).waitFor({state:'visible'});const body=await p.locator('body').innerText();assert.match(body,/verify absence of voltage/i);assert.match(body,/discharge capacitors/i);assert.match(body,/resistance or continuity testing/i)});
  await browser.close();fs.writeFileSync('test-results/content-summary.json',JSON.stringify(results,null,2));const failed=results.filter(r=>r.status==='FAIL').length;console.log(`${results.length-failed} passed, ${failed} failed`);process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);process.exitCode=1});
