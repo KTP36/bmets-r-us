@@ -421,7 +421,7 @@ border-radius:18px}.question-area{padding:18px}.scenario{font-size:1.08rem}.answ
 <td>Hemorrhage risk.</td>
 </tr>
 <tr>
-<td>Troponin 4.5 with active chest pain</td>
+<td>Troponin above the assay-specific 99th-percentile upper reference limit with active chest pain</td>
 <td>Possible ongoing myocardial injury.</td>
 <td>Chest pain plus elevated marker.</td>
 </tr>
@@ -479,10 +479,10 @@ const questions = [
         difficulty:"Critical",
         scenario:"Which result is most concerning?",
         answers: [
-          "Troponin 4.5 ng/mL with active chest pain","Hemoglobin 10.8 g/dL with fatigue","Sodium 136 mEq/L","Magnesium 2.0 mg/dL"
+          "Troponin above the assay-specific 99th-percentile upper reference limit with active chest pain","Hemoglobin 10.8 g/dL with fatigue","Sodium 136 mEq/L","Magnesium 2.0 mg/dL"
         ],
-        correct:"Troponin 4.5 ng/mL with active chest pain",
-        rationale:"Elevated troponin with active chest pain suggests ongoing myocardial injury. This is time-sensitive and requires urgent evaluation.",
+        correct:"Troponin above the assay-specific 99th-percentile upper reference limit with active chest pain",
+        rationale:"Troponin above the assay-specific 99th-percentile upper reference limit indicates myocardial injury. A rise or fall supports acute injury; ischemic symptoms require urgent evaluation without waiting for serial results.",
         pearl:"Cardiac markers matter most when they match active symptoms."
       },
       {
@@ -655,7 +655,7 @@ const questions = [
         difficulty:"Brutal",
         scenario:"All four are serious. Which patient do you see FIRST?",
         answers: [
-          "Potassium 6.8 mEq/L with peaked T waves","Troponin 4.5 ng/mL with active chest pain","Glucose 38 mg/dL and confused","INR 8.0 with active bleeding"
+          "Potassium 6.8 mEq/L with peaked T waves","Troponin above the assay-specific 99th-percentile upper reference limit with active chest pain","Glucose 38 mg/dL and confused","INR 8.0 with active bleeding"
         ],
         correct:"Potassium 6.8 mEq/L with peaked T waves",
         rationale:"All four require rapid action, but hyperkalemia with ECG changes is an immediate cardiac arrest risk. The heart is already showing electrical instability.",
@@ -721,7 +721,7 @@ const questions = [
         difficulty:"Brutal",
         scenario:"Final boss: Which finding is the most immediate life threat?",
         answers: [
-          "Potassium 7.0 with sine-wave ECG pattern","Sodium 119 with confusion","Hemoglobin 6.2 with fatigue","Troponin 2.2 with no chest pain"
+          "Potassium 7.0 with sine-wave ECG pattern","Sodium 119 with confusion","Hemoglobin 6.2 with fatigue","Troponin above the assay-specific upper reference limit without chest pain"
         ],
         correct:"Potassium 7.0 with sine-wave ECG pattern",
         rationale:"A sine-wave ECG pattern in severe hyperkalemia is a pre-arrest finding and can deteriorate into ventricular fibrillation or asystole.",
