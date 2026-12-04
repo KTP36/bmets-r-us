@@ -154,17 +154,17 @@ export const moduleOneScenarios = [
   {
     title: "Scenario 2: Similar Medication Names",
     patient:
-      "Two medication names appear very similar in the electronic list. The requested medication is used for blood pressure, but the selected product is commonly used for itching.",
-    question: "What should happen first?",
+      "A patient has a verified order for hydralazine to treat high blood pressure. During medication preparation, you notice that hydroxyzine has been selected instead.",
+    question: "What is the safest next action?",
     options: [
-      "Use the selected product because the names are similar",
-      "Compare the complete names, indication, dose, route, and order",
-      "Choose whichever medication is stocked closest",
-      "Rely on package color",
+      "Administer hydroxyzine because the medication names are similar",
+      "Hold administration, verify the full medication name against the order, and resolve the discrepancy through the appropriate clinical process",
+      "Select hydralazine based on the indication alone without verifying the remaining order details",
+      "Proceed if the selected medication has the same labeled strength",
     ],
     answer: 1,
     explanation:
-      "The mismatch between the indication and selected medication is a strong signal to stop and verify the complete order and label.",
+      "Hydralazine is an antihypertensive vasodilator. Hydroxyzine is an antihistamine used for conditions including itching. They are not interchangeable. Stop, verify the complete order and medication label, resolve the discrepancy, and follow facility near-miss reporting policy.",
   },
 ];
 
