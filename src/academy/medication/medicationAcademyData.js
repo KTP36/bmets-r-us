@@ -183,12 +183,15 @@ export const moduleOneQuestions = [
       "Unexpected appearance should trigger complete verification rather than an assumption.",
   },
   {
-    question:
-      "Which identifier is inappropriate to use by itself for patient identification?",
-    options: ["Full name", "Date of birth", "Medical record number", "Room number"],
-    answer: 3,
-    explanation:
-      "A room number can change and does not uniquely identify the patient.",
+    "question": "Two patients share the same name. The wristband name matches the order, but the date of birth differs. What should happen next?",
+    "options": [
+      "Use the room assignment to resolve the discrepancy",
+      "Ask a colleague who recognizes the patient to confirm",
+      "Compare the diagnosis with the medication indication",
+      "Pause and resolve the identity mismatch using approved identifiers and policy"
+    ],
+    "answer": 3,
+    "explanation": "A matching name does not resolve a conflicting identifier. Verify the correct patient and order before proceeding."
   },
   {
     question:
@@ -204,25 +207,26 @@ export const moduleOneQuestions = [
       "Different routes and dosage forms can have different absorption, concentration, and safety requirements.",
   },
   {
-    question:
-      "Which medication is commonly considered high alert?",
-    options: ["Antacid", "Insulin", "Saline nasal spray", "Skin moisturizer"],
-    answer: 1,
-    explanation:
-      "Insulin requires careful safeguards because errors may cause severe harm.",
+    "question": "An insulin dose is ready. The current order differs from the dose recorded on the previous shift, and the required independent check has not occurred. What is the safest next step?",
+    "options": [
+      "Use the previous shift dose after reviewing the glucose result",
+      "Verify the current order, resolve the discrepancy and complete required independent checks",
+      "Ask a second clinician to confirm the prepared dose without showing the order",
+      "Document the new dose and complete the check after administration"
+    ],
+    "answer": 1,
+    "explanation": "Insulin is high alert. Resolve discrepancies and complete required safeguards before administration."
   },
   {
-    question:
-      "Tall Man lettering is primarily used to:",
-    options: [
-      "Make labels easier to advertise",
-      "Highlight differences between look-alike medication names",
-      "Show that a medication is available without a prescription",
-      "Identify an expired medication",
+    "question": "A dispensing screen lists hydrALAZINE and hydrOXYzine. The selected product has the expected strength, but its full name differs from the verified order. What should you do?",
+    "options": [
+      "Proceed after confirming the strength and patient identity",
+      "Use the indication to select a replacement without reviewing the label",
+      "Stop, verify the full order and label, and resolve the selection error",
+      "Ask a colleague to confirm the package appearance"
     ],
-    answer: 1,
-    explanation:
-      "Tall Man lettering helps differentiate medication names that could be confused.",
+    "answer": 2,
+    "explanation": "Tall Man lettering helps distinguish similar names but does not replace full verification. Matching strength is insufficient."
   },
   {
     question:
@@ -238,25 +242,26 @@ export const moduleOneQuestions = [
       "Ambiguous orders must be clarified rather than interpreted by guessing.",
   },
   {
-    question:
-      "Which label detail most directly distinguishes a 10 mg tablet from a 100 mg tablet?",
-    options: ["Manufacturer logo", "Strength", "Package color", "Tablet shape"],
-    answer: 1,
-    explanation:
-      "The labeled strength is the direct source for confirming the amount per dosage unit.",
+    "question": "The verified order specifies a 10 mg tablet. The retrieved package contains 100 mg tablets of the same drug. What is the appropriate response?",
+    "options": [
+      "Hold preparation and obtain the correct product or an authorized pharmacy resolution",
+      "Split the tablet based on its appearance",
+      "Use the previous administration record to justify the available strength",
+      "Prepare the available tablet and request an order change afterward"
+    ],
+    "answer": 0,
+    "explanation": "A tenfold strength discrepancy requires resolution before administration; do not assume a tablet can be divided safely."
   },
   {
-    question:
-      "A near miss occurs when:",
-    options: [
-      "An error reaches the patient and causes harm",
-      "A potential error is caught before reaching the patient",
-      "A patient refuses a correctly prepared medication",
-      "A medication is administered exactly as ordered",
+    "question": "A nurse intercepts a wrong-patient medication before it is administered. The correct medication is subsequently prepared. What should happen to the intercepted event?",
+    "options": [
+      "Record only the successful administration",
+      "Report only if the patient later develops symptoms",
+      "Discuss it at handoff instead of using the reporting process",
+      "Report the near miss through the facility process and document as required"
     ],
-    answer: 1,
-    explanation:
-      "A near miss is intercepted before reaching the patient but still provides valuable safety information.",
+    "answer": 3,
+    "explanation": "An intercepted error can reveal system vulnerabilities even without patient exposure or harm."
   },
   {
     question:
@@ -272,17 +277,15 @@ export const moduleOneQuestions = [
       "A complete comparison helps detect confusion that a partial glance may miss.",
   },
   {
-    question:
-      "Why should allergies be reviewed before medication administration?",
-    options: [
-      "To determine insurance coverage",
-      "To identify a possible hypersensitivity risk",
-      "To determine the room assignment",
-      "To calculate the expiration date",
+    "question": "The chart lists a serious allergy to the ordered medication, but the patient says they do not remember the reaction. What is the safest next step?",
+    "options": [
+      "Remove the allergy entry based on the patient's uncertainty",
+      "Hold administration and clarify the allergy and order with the appropriate clinical team",
+      "Proceed because the prescriber signed the order",
+      "Ask the patient to consent to administration without further review"
     ],
-    answer: 1,
-    explanation:
-      "Known allergies may signal a risk of an allergic or hypersensitivity reaction.",
+    "answer": 1,
+    "explanation": "An unresolved serious allergy requires clarification through the clinical team; uncertainty does not establish safety."
   },
   {
     question:
@@ -311,17 +314,15 @@ export const moduleOneQuestions = [
       "An unexpectedly high or low dose may indicate an ordering, transcription, or calculation issue.",
   },
   {
-    question:
-      "What is the purpose of an independent double-check when required for a high-alert medication?",
-    options: [
-      "To replace documentation",
-      "To let one person copy the other's work",
-      "To independently verify critical elements before administration",
-      "To avoid reading the medication label",
+    "question": "A second clinician is asked to perform a required independent double-check of a high-alert medication. The first clinician offers their calculated dose before the check begins. What is the best approach?",
+    "options": [
+      "Compare the first clinician's result with the prepared label only",
+      "Confirm the calculation verbally and sign the check",
+      "Independently review the required order and calculation elements before comparing results",
+      "Review the calculation together from the outset and call it independent"
     ],
-    answer: 2,
-    explanation:
-      "A true independent check adds a separate verification step rather than simple agreement.",
+    "answer": 2,
+    "explanation": "An independent check requires separate verification of the elements specified by policy before comparing findings."
   },
   {
     question:
