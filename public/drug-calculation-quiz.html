@@ -337,16 +337,17 @@
 
       <div class="question-box">
         <span id="difficulty" class="difficulty">Level</span>
-        <div id="questionText" class="question-text"></div>
+        <div id="questionText" class="question-text" role="heading" aria-level="3" tabindex="-1"></div>
         <div id="choices" class="choices"></div>
         <div id="feedback" class="feedback"></div>
+        <div id="quizAnnouncement" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0"></div>
         <button id="nextBtn" class="next-btn" style="display:none;">Next Question</button>
       </div>
     </div>
 
     <div id="scoreCard" class="score-card">
       <h2>Your Final Score</h2>
-      <div id="finalScore" class="score-number"></div>
+      <div id="finalScore" class="score-number" tabindex="-1" role="heading" aria-level="3" aria-label="Final score"></div>
       <p id="scoreMessage"></p>
       <div class="success">
         <strong>Study move:</strong>
@@ -663,7 +664,7 @@ function shuffle(array) {
 
 let quizQuestions = shuffle(questions);
 
-function loadQuestion() {
+function loadQuestion(moveFocus = false) {
   answered = false;
   const q = quizQuestions[currentQuestion];
   const progressPercent = (currentQuestion / quizQuestions.length) * 100;
@@ -689,6 +690,8 @@ function loadQuestion() {
   document.getElementById("feedback").className = "feedback";
   document.getElementById("feedback").innerHTML = "";
   document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("quizAnnouncement").textContent = "";
+  if (moveFocus) document.getElementById("questionText").focus();
 }
 
 function selectAnswer(button, selected, correct, explanation) {
@@ -715,12 +718,14 @@ function selectAnswer(button, selected, correct, explanation) {
 
   document.getElementById("scoreCounter").textContent = `Score: ${score}`;
   document.getElementById("nextBtn").style.display = "inline-block";
+  document.getElementById("nextBtn").focus();
+  document.getElementById("quizAnnouncement").textContent = `${isCorrect ? "Correct." : "Not quite."} Correct answer: ${correct}. ${explanation}`;
 }
 
 document.getElementById("nextBtn").addEventListener("click", () => {
   currentQuestion++;
   if (currentQuestion < quizQuestions.length) {
-    loadQuestion();
+    loadQuestion(true);
   } else {
     showScore();
   }
@@ -744,6 +749,9 @@ function showScore() {
   }
   document.getElementById("scoreMessage").textContent = message;
   document.getElementById("progressFill").style.width = "100%";
+  const finalScore = document.getElementById("finalScore");
+  finalScore.setAttribute("aria-label", `Final score: ${score} of ${quizQuestions.length}`);
+  finalScore.focus();
 }
 
 function restartQuiz() {
@@ -753,7 +761,7 @@ function restartQuiz() {
   quizQuestions = shuffle(questions);
   document.getElementById("quizArea").style.display = "block";
   document.getElementById("scoreCard").className = "score-card";
-  loadQuestion();
+  loadQuestion(true);
 }
 
 loadQuestion();
