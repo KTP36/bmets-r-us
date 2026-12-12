@@ -520,12 +520,12 @@
         </fieldset>
 
         <fieldset class="question" data-answer="b">
-          <legend>9. What is the best way to confirm patient understanding?</legend>
-          <label class="option"><input type="radio" name="q9" value="a"> Ask, “Do you understand?”</label>
-          <label class="option"><input type="radio" name="q9" value="b"> Ask the patient to explain the instructions in their own words</label>
-          <label class="option"><input type="radio" name="q9" value="c"> Repeat the same wording louder</label>
-          <label class="option"><input type="radio" name="q9" value="d"> Give the instructions only in writing</label>
-          <div class="feedback">Teach-back helps verify actual understanding.</div>
+          <legend>9. A patient nods after receiving preparation instructions for an upcoming appointment. How should you verify understanding?</legend>
+          <label class="option"><input type="radio" name="q9" value="a"> Ask whether the written instructions are clear.</label>
+          <label class="option"><input type="radio" name="q9" value="b"> Ask the patient to describe how they will prepare, then clarify any misunderstanding.</label>
+          <label class="option"><input type="radio" name="q9" value="c"> Review the instructions again and document that they were provided.</label>
+          <label class="option"><input type="radio" name="q9" value="d"> Ask the patient to confirm that they received the instruction sheet.</label>
+          <div class="feedback">Teach-back checks understanding in the patient’s own words and allows clarification without blaming the patient.</div>
         </fieldset>
 
         <fieldset class="question" data-answer="d">
@@ -538,12 +538,12 @@
         </fieldset>
 
         <fieldset class="question" data-answer="a">
-          <legend>11. What is closed-loop communication?</legend>
-          <label class="option"><input type="radio" name="q11" value="a"> Repeating back and confirming an important instruction</label>
-          <label class="option"><input type="radio" name="q11" value="b"> Ending a conversation quickly</label>
-          <label class="option"><input type="radio" name="q11" value="c"> Communicating only by email</label>
-          <label class="option"><input type="radio" name="q11" value="d"> Avoiding clarification</label>
-          <div class="feedback">Closed-loop communication confirms that the message was heard and understood.</div>
+          <legend>11. A clinician asks you to arrange an urgent follow-up appointment. Which response best demonstrates closed-loop communication?</legend>
+          <label class="option"><input type="radio" name="q11" value="a"> Repeat the requested timeframe, obtain confirmation, and report the scheduling outcome or any barrier.</label>
+          <label class="option"><input type="radio" name="q11" value="b"> Enter the request in the scheduling queue and assume it will be completed.</label>
+          <label class="option"><input type="radio" name="q11" value="c"> Repeat the timeframe to a coworker without confirming it with the clinician.</label>
+          <label class="option"><input type="radio" name="q11" value="d"> Send an appointment reminder to the patient before confirming availability.</label>
+          <div class="feedback">Closed-loop communication includes repeating the message, confirming accuracy, and communicating completion or barriers.</div>
         </fieldset>
 
         <fieldset class="question" data-answer="b">
@@ -586,8 +586,8 @@
         <button type="button" class="reset-btn" id="resetQuiz">Reset Exam</button>
       </form>
 
-      <div class="result-box" id="resultBox">
-        <h2 id="resultTitle">Your Result</h2>
+      <div class="result-box" id="resultBox" role="status" aria-live="polite">
+        <h2 id="resultTitle" tabindex="-1">Your Result</h2>
         <p id="resultText"></p>
       </div>
 
@@ -727,6 +727,7 @@
         resultTitle.textContent="Please Complete Every Question";
         resultText.textContent=`You answered ${answered} of ${questions.length} questions.`;
         resultBox.scrollIntoView({behavior:"smooth",block:"center"});
+        resultTitle.focus({preventScroll:true});
         return;
       }
 
@@ -749,6 +750,7 @@
       updateProgress();
       resultBox.classList.add("show");
       resultBox.scrollIntoView({behavior:"smooth",block:"center"});
+      resultTitle.focus({preventScroll:true});
     });
 
     document.getElementById("resetQuiz").addEventListener("click",()=>{
