@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Vital Signs Practice Quiz (35 Questions) | MedSkillBuilder</title>
-  <meta name="description" content="Test your knowledge with this free vital signs practice quiz. Includes 35 multiple-choice questions on normal ranges, abnormal findings, pediatric trends, oxygen saturation, and patient assessment." />
+  <title>Vital Signs Practice Quiz (36 Questions) | MedSkillBuilder</title>
+  <meta name="description" content="Test your knowledge with this free vital signs practice quiz. Includes 36 multiple-choice questions on normal ranges, abnormal findings, pediatric trends, oxygen saturation, and patient assessment." />
   <link rel="canonical" href="https://medskillbuilder.com/vital-signs-practice-quiz.html" />
 
   <style>
@@ -267,7 +267,7 @@
   <div class="container">
     <h1>Vital Signs Practice Quiz</h1>
     <p>
-      Test your understanding of normal vital signs, abnormal findings, oxygen saturation, pediatric trends, and patient assessment with 35 multiple-choice questions.
+      Test your understanding of normal vital signs, abnormal findings, oxygen saturation, pediatric trends, and patient assessment with 36 multiple-choice questions.
     </p>
 
     <div class="intro-box" id="introBox">
@@ -283,16 +283,16 @@
 
     <div class="question-box" id="quizBox" style="display:none;">
       <div class="progress" id="progressText"></div>
-      <div class="question" id="questionText"></div>
+      <h2 class="question" id="questionText" tabindex="-1"></h2>
       <div id="optionsWrap"></div>
-      <div id="feedbackWrap"></div>
+      <div id="feedbackWrap" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="btn-row">
         <button class="nav-btn" id="nextBtn" style="display:none;">Next Question</button>
       </div>
     </div>
 
     <div class="score-box" id="scoreBox" style="display:none;">
-      <div class="score-big" id="scoreBig"></div>
+      <h2 class="score-big" id="scoreBig" tabindex="-1"></h2>
       <div class="score-sub" id="scoreSub"></div>
       <p id="scoreMessage"></p>
       <div class="btn-row">
@@ -354,13 +354,13 @@
       },
       {
         question: "Which vital sign often changes early when a patient begins to decline?",
-        options: ["Hair color", "Respiratory rate", "Height", "Pupil color"],
+        options: ["Blood pressure", "Respiratory rate", "Body temperature", "Heart rate"],
         answer: 1,
         explanation: "Respiratory rate is often one of the earliest indicators of deterioration."
       },
       {
         question: "A temperature above 100.4°F is generally considered:",
-        options: ["Hypothermia", "Normal", "Fever", "Bradycardia"],
+        options: ["Hypothermia", "Normal body temperature", "Fever", "Low-grade cooling response"],
         answer: 2,
         explanation: "A temperature above 100.4°F usually indicates fever."
       },
@@ -434,10 +434,10 @@
         explanation: "Vital signs should not be interpreted in isolation. Context and trends matter."
       },
       {
-        question: "Which adult blood pressure is generally within a normal range?",
-        options: ["120/80 mmHg", "78/42 mmHg", "190/100 mmHg", "82/50 mmHg"],
+        question: "Which resting adult blood pressure meets the American Heart Association normal category?",
+        options: ["118/76 mm Hg", "124/76 mm Hg", "118/82 mm Hg", "132/78 mm Hg"],
         answer: 0,
-        explanation: "120/80 mmHg is commonly used as a normal adult blood pressure reference."
+        explanation: "Both measurements must meet the normal category: systolic below 120 and diastolic below 80. One measurement alone does not diagnose hypertension; repeated readings and clinical context matter."
       },
       {
         question: "What does hypotension describe?",
@@ -631,6 +631,7 @@
       const q = questions[currentQuestion];
       progressText.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
       questionText.textContent = q.question;
+      questionText.focus();
       optionsWrap.innerHTML = "";
 
       q.options.forEach((option, index) => {
@@ -701,6 +702,7 @@
       const percent = Math.round((score / questions.length) * 100);
       scoreBig.textContent = `${score} / ${questions.length}`;
       scoreSub.textContent = `You scored ${percent}%`;
+      scoreBig.focus();
 
       if (percent >= 90) {
         scoreMessage.textContent = "Excellent work. You have a very strong grasp of vital signs and patient assessment basics.";
