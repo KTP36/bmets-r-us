@@ -476,7 +476,7 @@
       <div class="quiz-panel">
         <div class="audio-box">
           <div id="soundCount" class="sound-count">Sound 1 of 7</div>
-          <div id="questionTitle" class="question-title">What heart sound are you hearing?</div>
+          <h3 id="questionTitle" class="question-title" tabindex="-1">What heart sound are you hearing?</h3>
           <p id="questionHint" class="small-note">Tip: listen for timing, quality, and whether the sound is systolic or diastolic.</p>
 
           <audio id="heartAudio" controls preload="metadata">
@@ -485,7 +485,7 @@
           </audio>
 
           <div id="choices" class="choice-grid"></div>
-          <div id="feedback" class="feedback"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
 
           <div class="cta-row">
             <button id="nextBtn" class="cta-button dark-btn" type="button" style="display:none;">Next Sound →</button>
@@ -498,6 +498,7 @@
           <div class="score-big"><span id="score">0</span>/<span id="total">7</span></div>
           <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
           <p id="scoreMessage">Start the quiz and listen closely. Your goal is recognition, not memorization.</p>
+          <p id="finalAnnouncement" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></p>
           <div class="callout">
             <strong>Clinical tip:</strong>
             <p>When unsure, identify whether the abnormal sound is systolic or diastolic before thinking about the exact valve.</p>
@@ -687,6 +688,7 @@
       audio.load();
       feedback.className = "feedback";
       feedback.innerHTML = "";
+      document.getElementById("finalAnnouncement").textContent = "";
       nextBtn.style.display = "none";
       restartBtn.style.display = "none";
       choicesEl.innerHTML = "";
@@ -700,6 +702,7 @@
         choicesEl.appendChild(btn);
       });
       updateScoreDisplay();
+      document.getElementById("questionTitle").focus();
     }
 
     function handleAnswer(choice, selectedBtn) {
@@ -753,6 +756,9 @@
         scoreMessage.textContent = `Keep practicing: ${score}/${quizData.length}. Start with normal S1/S2 and timing differences.`;
       }
       progressFill.style.width = "100%";
+      const announcement = document.getElementById("finalAnnouncement");
+      announcement.textContent = `Quiz complete. ${scoreMessage.textContent}`;
+      announcement.focus();
     }
 
     nextBtn.addEventListener("click", () => {
