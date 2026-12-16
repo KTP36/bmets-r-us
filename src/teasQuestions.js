@@ -1470,12 +1470,12 @@ export const teasQuestions = [
     answer: 2
   },
   {
-    question: "Choose the sentence with correct pronoun agreement.",
+    question: "Which sentence correctly uses a possessive pronoun?",
     options: [
-      "Every nurse should check their badge.",
-      "Every nurse should check his or her badge.",
-      "Every nurse should check there badge.",
-      "Every nurse should checks his or her badge."
+      "The nurses checked there badges.",
+      "The nurses checked their badges.",
+      "The nurses checked they're badges.",
+      "The nurses checked them badges."
     ],
     answer: 1
   },
