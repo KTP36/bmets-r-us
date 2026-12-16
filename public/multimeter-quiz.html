@@ -441,6 +441,8 @@
       box-shadow: 0 14px 28px rgba(22,163,74,0.24);
     }
 
+    button:focus-visible, label:focus-within, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
     button:hover {
       opacity: 0.96;
       transform: translateY(-1px);
@@ -750,17 +752,17 @@
       </div>
 
       <div class="question">
-        <p>4. Where should the black meter lead usually be plugged in?</p>
+        <p>4. Before measuring a 12 V DC supply, where should the black lead be connected?</p>
         <label><input type="radio" name="q4" value="a"> COM</label>
-        <label><input type="radio" name="q4" value="b"> V/Ω only</label>
-        <label><input type="radio" name="q4" value="c"> The amp port every time</label>
+        <label><input type="radio" name="q4" value="b"> V/Ω</label>
+        <label><input type="radio" name="q4" value="c"> A</label>
       </div>
 
       <div class="question">
-        <p>5. Before measuring resistance, the circuit should be:</p>
-        <label><input type="radio" name="q5" value="a"> Powered off</label>
-        <label><input type="radio" name="q5" value="b"> Powered on</label>
-        <label><input type="radio" name="q5" value="c"> Connected to a wall outlet</label>
+        <p>5. A disconnected pump has a suspect fuse. Before measuring its resistance, what should you do?</p>
+        <label><input type="radio" name="q5" value="a"> Isolate power and verify stored energy is safely discharged</label>
+        <label><input type="radio" name="q5" value="b"> Leave the pump powered</label>
+        <label><input type="radio" name="q5" value="c"> Select AC voltage and leave power connected</label>
       </div>
 
       <div class="question">
@@ -771,10 +773,10 @@
       </div>
 
       <div class="question">
-        <p>7. What does continuity usually tell you?</p>
-        <label><input type="radio" name="q7" value="a"> Whether a path is complete</label>
-        <label><input type="radio" name="q7" value="b"> The exact voltage of a battery</label>
-        <label><input type="radio" name="q7" value="c"> The age of a component</label>
+        <p>7. A disconnected cable is suspected of having a broken conductor. What does continuity testing assess?</p>
+        <label><input type="radio" name="q7" value="a"> Whether a low-resistance path exists between its ends</label>
+        <label><input type="radio" name="q7" value="b"> Whether the cable can carry its full rated load</label>
+        <label><input type="radio" name="q7" value="c"> Whether insulation meets its rated dielectric strength</label>
       </div>
 
       <div class="question">
@@ -785,17 +787,17 @@
       </div>
 
       <div class="question">
-        <p>9. No continuity beep usually means:</p>
-        <label><input type="radio" name="q9" value="a"> The path may be open or broken</label>
-        <label><input type="radio" name="q9" value="b"> The wire is always good</label>
-        <label><input type="radio" name="q9" value="c"> Voltage is too high</label>
+        <p>9. An isolated wire shows no beep after you verify the meter and probe contact. What is the likely finding?</p>
+        <label><input type="radio" name="q9" value="a"> An open or high-resistance path</label>
+        <label><input type="radio" name="q9" value="b"> A confirmed low-resistance connection</label>
+        <label><input type="radio" name="q9" value="c"> A confirmed insulation breakdown</label>
       </div>
 
       <div class="question">
-        <p>10. Voltage is usually measured:</p>
-        <label><input type="radio" name="q10" value="a"> Across a component or source</label>
-        <label><input type="radio" name="q10" value="b"> Only with the probes touching each other</label>
-        <label><input type="radio" name="q10" value="c"> Only after removing the meter leads</label>
+        <p>10. To check a 12 V training supply output, how should a correctly configured voltmeter be connected?</p>
+        <label><input type="radio" name="q10" value="a"> Across the output terminals</label>
+        <label><input type="radio" name="q10" value="b"> In series with the load</label>
+        <label><input type="radio" name="q10" value="c"> Across the terminals in resistance mode</label>
       </div>
 
       <div class="question">
@@ -813,24 +815,24 @@
       </div>
 
       <div class="question">
-        <p>13. If resistance is very high, current will usually:</p>
-        <label><input type="radio" name="q13" value="a"> Increase</label>
-        <label><input type="radio" name="q13" value="b"> Decrease</label>
-        <label><input type="radio" name="q13" value="c"> Stay exactly the same no matter what</label>
+        <p>13. A 12 V training circuit changes from 100 Ω to 200 Ω. What happens to current if voltage stays constant?</p>
+        <label><input type="radio" name="q13" value="a"> It doubles</label>
+        <label><input type="radio" name="q13" value="b"> It halves</label>
+        <label><input type="radio" name="q13" value="c"> It remains unchanged</label>
       </div>
 
       <div class="question">
-        <p>14. If resistance reads near zero when it should not, this may indicate:</p>
-        <label><input type="radio" name="q14" value="a"> A possible short</label>
-        <label><input type="radio" name="q14" value="b"> A perfect open circuit</label>
-        <label><input type="radio" name="q14" value="c"> A dead battery only</label>
+        <p>14. An isolated 100 Ω resistor reads 0.2 Ω after probe resistance is accounted for. What should you suspect?</p>
+        <label><input type="radio" name="q14" value="a"> An unintended low-resistance path or short</label>
+        <label><input type="radio" name="q14" value="b"> An open resistor</label>
+        <label><input type="radio" name="q14" value="c"> A normal 100 Ω reading</label>
       </div>
 
       <div class="question">
-        <p>15. If a meter displays OL while checking resistance, it often means:</p>
-        <label><input type="radio" name="q15" value="a"> Open loop or out of range</label>
-        <label><input type="radio" name="q15" value="b"> Overloaded voltage is always present</label>
-        <label><input type="radio" name="q15" value="c"> The probes are working perfectly on a closed circuit</label>
+        <p>15. An isolated fuse reads OL on an appropriate resistance range after probe contact is verified. What is likely?</p>
+        <label><input type="radio" name="q15" value="a"> An open fuse</label>
+        <label><input type="radio" name="q15" value="b"> A normal intact fuse</label>
+        <label><input type="radio" name="q15" value="c"> A shorted fuse</label>
       </div>
 
       <div class="question">
@@ -855,10 +857,10 @@
       </div>
 
       <div class="question">
-        <p>19. What is one common beginner mistake with meter leads?</p>
-        <label><input type="radio" name="q19" value="a"> Leaving the black lead in COM</label>
-        <label><input type="radio" name="q19" value="b"> Using the wrong port for the measurement</label>
-        <label><input type="radio" name="q19" value="c"> Reading the display</label>
+        <p>19. After a current measurement, the red lead remains in the A jack. Before measuring voltage, what must you do?</p>
+        <label><input type="radio" name="q19" value="a"> Leave it in A and select voltage</label>
+        <label><input type="radio" name="q19" value="b"> Disconnect the probes, move the red lead to V/Ω, and select the correct voltage mode</label>
+        <label><input type="radio" name="q19" value="c"> Move the black lead to V/Ω and leave red in A</label>
       </div>
 
       <div class="question">
@@ -876,10 +878,10 @@
       </div>
 
       <div class="question">
-        <p>22. A 1.5V AA battery should read approximately:</p>
-        <label><input type="radio" name="q22" value="a"> 1.5 volts DC</label>
-        <label><input type="radio" name="q22" value="b"> 120 volts AC</label>
-        <label><input type="radio" name="q22" value="c"> 0 ohms always</label>
+        <p>22. A nominal 1.5 V alkaline cell reads 1.52 V with no load. What does this establish?</p>
+        <label><input type="radio" name="q22" value="a"> Its open-circuit voltage is near nominal; capacity is not established</label>
+        <label><input type="radio" name="q22" value="b"> Its full rated capacity is confirmed</label>
+        <label><input type="radio" name="q22" value="c"> Its internal resistance is zero</label>
       </div>
 
       <div class="question">
@@ -909,7 +911,7 @@
     <div id="resultBox" class="result-box">
       <h2>Your Result</h2>
       <div class="result-score">
-        <p id="scoreText"></p>
+        <p id="scoreText" role="status" aria-live="polite"></p>
         <p id="feedbackText"></p>
       </div>
 
@@ -919,7 +921,7 @@
       </p>
 
       <div class="notice-box">
-        <strong>Questions 4 and 19:</strong> Meter lead placement matters. Black usually goes in COM, and the red lead must match the measurement type.
+        <strong>Questions 4 and 19:</strong> Meter lead placement matters. Black usually goes in COM. Disconnect probes before moving the red lead from the current jack to V/Ω; leaving it in the current jack can create a short circuit during voltage testing.
       </div>
 
       <div class="notice-box">
