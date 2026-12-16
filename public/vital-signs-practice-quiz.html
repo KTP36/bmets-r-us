@@ -94,6 +94,8 @@
       box-sizing: border-box;
     }
 
+    button:focus-visible, a:focus-visible, [tabindex='-1']:focus-visible { outline: 3px solid #0369a1; outline-offset: 4px; }
+
     .option-btn:hover:not(:disabled) {
       background: #e0f2fe;
       border-color: #0ea5e9;
@@ -284,7 +286,7 @@
     <div class="question-box" id="quizBox" style="display:none;">
       <div class="progress" id="progressText"></div>
       <h2 class="question" id="questionText" tabindex="-1"></h2>
-      <div id="optionsWrap"></div>
+      <div id="optionsWrap" role="group" aria-labelledby="questionText"></div>
       <div id="feedbackWrap" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="btn-row">
         <button class="nav-btn" id="nextBtn" style="display:none;">Next Question</button>
@@ -625,9 +627,11 @@
         btn.disabled = true;
         if (idx === q.answer) {
           btn.classList.add("correct");
+          btn.append(" — Correct answer");
         }
         if (idx === selectedIndex && idx !== q.answer) {
           btn.classList.add("wrong");
+          btn.append(" — Your answer (incorrect)");
         }
       });
 
@@ -653,6 +657,7 @@
       feedbackWrap.innerHTML = "";
       feedbackWrap.appendChild(feedback);
       nextBtn.style.display = "inline-block";
+      nextBtn.focus();
     }
 
     function nextQuestion() {
