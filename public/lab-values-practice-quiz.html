@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Lab Values Practice Quiz (30 Questions) | MedSkillBuilder</title>
+<title>Lab Values Practice Quiz (10 Questions) | MedSkillBuilder</title>
 
-<meta name="description" content="Test your knowledge of normal lab values with this 30-question practice quiz. Includes electrolytes, CBC, ABG basics, and more for nursing and healthcare students.">
+<meta name="description" content="Test your knowledge of normal lab values with this 10-question practice quiz. Includes electrolytes, CBC, glucose and kidney labs for nursing and healthcare students.">
 
 <link rel="canonical" href="https://medskillbuilder.com/lab-values-practice-quiz.html">
 
@@ -188,6 +188,8 @@ button:disabled {
   padding-top: 0;
   border-top: none;
 }
+.option { width:100%; text-align:left; color:#0f172a; font:inherit; }
+button:focus-visible, a:focus-visible { outline:3px solid #1d4ed8; outline-offset:3px; }
 </style>
 </head>
 
@@ -200,6 +202,7 @@ button:disabled {
 </a>
 
 <h1>Lab Values Practice Quiz</h1>
+<p>Use these approximate adult reference ranges for study. Actual ranges vary by laboratory, method and patient characteristics; use the reporting laboratory’s reference interval in clinical practice.</p>
 
 <div class="quiz-card" id="quizCard">
   <div class="top-row">
@@ -252,7 +255,7 @@ explanation: "Normal sodium is 135–145 mEq/L."
 },
 {
 question: "Normal potassium level?",
-options: ["2.0–3.0", "3.5–5.0", "5.5–6.5", "6.5–7.5"],
+options: ["2.0–3.0 mEq/L", "3.5–5.0 mEq/L", "5.5–6.4 mEq/L", "6.5–7.5 mEq/L"],
 answer: 1,
 explanation: "Normal potassium is 3.5–5.0 mEq/L."
 },
@@ -263,10 +266,10 @@ answer: 2,
 explanation: "Normal calcium is 8.5–10.5 mg/dL."
 },
 {
-question: "Normal glucose (fasting)?",
-options: ["40–60", "70–100", "120–150", "150–200"],
+question: "Which fasting plasma glucose range is generally normal for a nonpregnant adult?",
+options: ["40–69 mg/dL", "70–99 mg/dL", "100–125 mg/dL", "126–160 mg/dL"],
 answer: 1,
-explanation: "Normal fasting glucose is 70–100 mg/dL."
+explanation: "A fasting plasma glucose below 100 mg/dL is generally normal; 100–125 mg/dL is in the prediabetes range."
 },
 {
 question: "Normal hemoglobin (adult)?",
@@ -282,7 +285,7 @@ explanation: "Normal WBC count is about 4,000–11,000 cells/mcL."
 },
 {
 question: "Normal platelets?",
-options: ["50–100k", "100–150k", "150–400k", "400–600k"],
+options: ["50,000–99,000/µL", "100,000–149,000/µL", "150,000–400,000/µL", "401,000–600,000/µL"],
 answer: 2,
 explanation: "A common normal platelet range is 150,000–400,000/mcL."
 },
@@ -294,7 +297,7 @@ explanation: "Normal creatinine is about 0.6–1.3 mg/dL."
 },
 {
 question: "Normal BUN?",
-options: ["5–20", "20–40", "40–60", "60–80"],
+options: ["5–20 mg/dL", "21–39 mg/dL", "40–59 mg/dL", "60–80 mg/dL"],
 answer: 0,
 explanation: "Normal BUN is commonly 5–20 mg/dL."
 },
@@ -323,10 +326,10 @@ function loadQuestion() {
   let html = `<div class="question">${q.question}</div>`;
 
   q.options.forEach((opt, i) => {
-    html += `<div class="option" onclick="selectAnswer(${i})"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</div>`;
+    html += `<button type="button" class="option" onclick="selectAnswer(${i})"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</button>`;
   });
 
-  html += `<div id="feedbackWrap"></div>`;
+  html += `<div id="feedbackWrap" role="status" aria-live="polite"></div>`;
   document.getElementById("quiz").innerHTML = html;
 }
 
@@ -339,7 +342,7 @@ function selectAnswer(i) {
   const isCorrect = i === q.answer;
 
   options.forEach((el, index) => {
-    el.style.pointerEvents = "none";
+    el.setAttribute("aria-disabled", "true");
     if (index === q.answer) el.classList.add("correct");
     if (index === i && i !== q.answer) el.classList.add("wrong");
   });
