@@ -3410,9 +3410,9 @@ function MedicationModuleOne({ onBack, onComplete }) {
         </div>
 
         <span className="mma-pill">Final Challenge</span>
-        <h2>{currentQuestion.question}</h2>
+        <h2 id="mma-mission-one-question">{currentQuestion.question}</h2>
 
-        <div className="mma-options">
+        <div className="mma-options" role="group" aria-labelledby="mma-mission-one-question">
           {currentQuestion.options.map((option, optionIndex) => {
             const correct = optionIndex === currentQuestion.answer;
             const wrongSelection =
@@ -3424,8 +3424,9 @@ function MedicationModuleOne({ onBack, onComplete }) {
                 className={`mma-option ${
                   answered && correct ? "correct" : ""
                 } ${wrongSelection ? "wrong" : ""}`}
-                onClick={() => chooseAnswer(optionIndex)}
-                disabled={answered}
+                onClick={() => { if (!answered) chooseAnswer(optionIndex); }}
+                aria-disabled={answered}
+                aria-label={`${option}${answered && correct ? " — correct answer" : wrongSelection ? " — incorrect answer" : ""}`}
               >
                 <strong>{String.fromCharCode(65 + optionIndex)}.</strong>{" "}
                 {option}
@@ -3434,6 +3435,7 @@ function MedicationModuleOne({ onBack, onComplete }) {
           })}
         </div>
 
+        <div role="status" aria-live="polite" aria-atomic="true">
         {answered && (
           <div className="mma-explanation">
             <strong>
@@ -3444,6 +3446,7 @@ function MedicationModuleOne({ onBack, onComplete }) {
             <span>{currentQuestion.explanation}</span>
           </div>
         )}
+        </div>
 
         <button
           className="mma-primary-button full"
