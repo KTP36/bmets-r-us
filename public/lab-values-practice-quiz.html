@@ -203,6 +203,7 @@ button:focus-visible, a:focus-visible { outline:3px solid #1d4ed8; outline-offse
 
 <h1>Lab Values Practice Quiz</h1>
 <p>Use these approximate adult reference ranges for study. Actual ranges vary by laboratory, method and patient characteristics; use the reporting laboratory’s reference interval in clinical practice.</p>
+<p>References: <a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/">MedlinePlus: interpreting lab results</a>, <a href="https://medlineplus.gov/ency/article/003642.htm">CBC</a> and <a href="https://medlineplus.gov/ency/article/003487.htm">magnesium</a>.</p>
 
 <div class="quiz-card" id="quizCard">
   <div class="top-row">
@@ -248,64 +249,64 @@ button:focus-visible, a:focus-visible { outline:3px solid #1d4ed8; outline-offse
 <script>
 const questions = [
 {
-question: "What is the normal sodium range?",
+question: "Which is a common adult serum sodium reference range?",
 options: ["120–130 mEq/L", "135–145 mEq/L", "150–160 mEq/L", "160–170 mEq/L"],
 answer: 1,
 explanation: "Normal sodium is 135–145 mEq/L."
 },
 {
-question: "Normal potassium level?",
+question: "Which is a common adult serum potassium reference range?",
 options: ["2.0–3.0 mEq/L", "3.5–5.0 mEq/L", "5.5–6.4 mEq/L", "6.5–7.5 mEq/L"],
 answer: 1,
 explanation: "Normal potassium is 3.5–5.0 mEq/L."
 },
 {
-question: "Normal calcium range?",
+question: "Which is a common adult total serum calcium reference range?",
 options: ["6–7 mg/dL", "7–8 mg/dL", "8.5–10.5 mg/dL", "11–12 mg/dL"],
 answer: 2,
-explanation: "Normal calcium is 8.5–10.5 mg/dL."
+explanation: "Total calcium is commonly about 8.5–10.5 mg/dL; albumin can affect total calcium, and ionized calcium has a different reference range."
 },
 {
 question: "Which fasting plasma glucose range is generally normal for a nonpregnant adult?",
 options: ["40–69 mg/dL", "70–99 mg/dL", "100–125 mg/dL", "126–160 mg/dL"],
 answer: 1,
-explanation: "A fasting plasma glucose below 100 mg/dL is generally normal; 100–125 mg/dL is in the prediabetes range."
+explanation: "A fasting plasma glucose of 70–99 mg/dL is commonly used as a normal adult study range; 100–125 mg/dL is in the prediabetes range. Diagnostic interpretation requires appropriate clinical context."
 },
 {
-question: "Normal hemoglobin (adult)?",
-options: ["8–10", "10–12", "12–18", "18–22"],
+question: "Which pair represents approximate adult hemoglobin reference ranges?",
+options: ["Male 8–10 g/dL; female 6–8 g/dL", "Male 10–12 g/dL; female 8–10 g/dL", "Male 13–18 g/dL; female 12–16 g/dL", "Male 18–22 g/dL; female 18–22 g/dL"],
 answer: 2,
-explanation: "A general adult hemoglobin range is about 12–18 g/dL depending on sex."
+explanation: "Common adult reference intervals are approximately 13–18 g/dL for males and 12–16 g/dL for females. Age, pregnancy, altitude and the laboratory affect interpretation."
 },
 {
-question: "Normal WBC count?",
-options: ["1–3k", "4–11k", "12–20k", "20–30k"],
+question: "Which is a common adult white blood cell (WBC) count range?",
+options: ["1,000–3,000 cells/µL", "4,000–11,000 cells/µL", "12,000–20,000 cells/µL", "20,000–30,000 cells/µL"],
 answer: 1,
 explanation: "Normal WBC count is about 4,000–11,000 cells/mcL."
 },
 {
-question: "Normal platelets?",
+question: "Which is a common adult platelet count range?",
 options: ["50,000–99,000/µL", "100,000–149,000/µL", "150,000–400,000/µL", "401,000–600,000/µL"],
 answer: 2,
 explanation: "A common normal platelet range is 150,000–400,000/mcL."
 },
 {
-question: "Normal creatinine?",
-options: ["0.6–1.3", "1.5–2.5", "2.5–3.5", "3.5–4.5"],
+question: "Which is a common approximate adult serum creatinine range?",
+options: ["0.6–1.3 mg/dL", "1.5–2.5 mg/dL", "2.5–3.5 mg/dL", "3.5–4.5 mg/dL"],
 answer: 0,
-explanation: "Normal creatinine is about 0.6–1.3 mg/dL."
+explanation: "Serum creatinine is commonly about 0.6–1.3 mg/dL in adults, depending on muscle mass and other factors. Kidney function assessment also uses estimated GFR and clinical context."
 },
 {
-question: "Normal BUN?",
+question: "Which is a common adult blood urea nitrogen (BUN) reference range?",
 options: ["5–20 mg/dL", "21–39 mg/dL", "40–59 mg/dL", "60–80 mg/dL"],
 answer: 0,
 explanation: "Normal BUN is commonly 5–20 mg/dL."
 },
 {
-question: "Normal magnesium?",
-options: ["1.5–2.5", "2.5–3.5", "3.5–4.5", "4.5–5.5"],
+question: "Which is a common adult serum magnesium reference range in mg/dL?",
+options: ["1.7–2.2 mg/dL", "2.5–3.5 mg/dL", "3.5–4.5 mg/dL", "4.5–5.5 mg/dL"],
 answer: 0,
-explanation: "Normal magnesium is about 1.5–2.5 mEq/L."
+explanation: "A common serum magnesium reference interval is 1.7–2.2 mg/dL (0.70–0.91 mmol/L). Do not interchange these units with mEq/L."
 }
 ];
 

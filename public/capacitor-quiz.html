@@ -36,12 +36,17 @@ button {
 }
 
 .result {
-  display:none;
   background:#e0f2fe;
   padding:20px;
   border-radius:12px;
   margin-top:20px;
 }
+fieldset.question { min-width:0; }
+legend { font-weight:700; padding:0 6px; }
+.question label { display:block; margin:8px 0; cursor:pointer; }
+:focus-visible { outline:3px solid #1d4ed8; outline-offset:3px; }
+.review-item { border-top:1px solid #94a3b8; padding:12px 0; }
+#result:empty { display:none; }
 </style>
   <link rel="canonical" href="https://medskillbuilder.com/capacitor-quiz.html">
 </head>
@@ -61,7 +66,8 @@ button {
 
 </form>
 
-<div class="result" id="result"></div>
+<div id="scoreStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="result" id="result" tabindex="-1" aria-labelledby="scoreHeading"></div>
 
 <script>
 const questions = [
@@ -74,13 +80,13 @@ const questions = [
 ["A rising resistance reading on an isolated, discharged capacitor may indicate what?","Charging from the meter","A confirmed short","A verified capacitance value","a"],
 ["Persistent near-zero resistance on an isolated capacitor may suggest what?","Normal capacitance","A short circuit","An open circuit","b"],
 ["What does OL in resistance mode establish by itself?","The capacitor is good","Nothing conclusive until setup and range are checked","The capacitor is shorted","b"],
-["Meter applies small?","Current","Voltage","Heat","b"],
+["Why can a resistance-mode meter reading change when connected to an isolated, safely discharged capacitor?","The meter’s test stimulus charges the capacitor","The meter directly measures capacitance in farads","The capacitor produces an independent supply voltage","a"],
 ["Capacitors oppose change in?","Voltage","Current","Resistance","a"],
 ["Defibrillators use capacitors to?","Store energy","Filter air","Measure voltage","a"],
 ["Capacitors block?","DC steady state","AC always","All signals","a"],
-["Symbol for capacitance?","F","V","Ω","a"],
+["Which symbol represents the SI unit of capacitance?","F","V","Ω","a"],
 ["Capacitor unit?","Farad","Volt","Amp","a"],
-["Bad capacitor symptom?","Stable voltage","No power","Perfect circuit","b"],
+["Which symptom may warrant checking power-supply capacitors among other causes?","Stable voltage","Failure to power on","Normal circuit operation","b"],
 ["Testing in circuit can cause?","Accurate results","False readings","No effect","b"],
 ["Continuity test good for capacitors?","Always","Not ideal","Only method","b"],
 ["Shorted capacitor shows?","Low resistance","High resistance","OL","a"],
@@ -88,18 +94,46 @@ const questions = [
 ["Which multimeter mode directly measures capacitance on an isolated, safely discharged capacitor?","Voltage","Capacitance","Resistance","b"],
 ["Capacitor releases energy when?","Charging","Discharging","Idle","b"],
 ["Capacitors used for filtering?","Yes","No","Rarely","a"],
-["Electrolytic capacitors are?","Polarized","Non-polarized","Resistors","a"],
-["First troubleshooting step?","Replace everything","Check basics","Ignore issue","b"]
+["Most aluminum electrolytic capacitors are?","Polarized","Non-polarized","Resistors","a"],
+["What is the first troubleshooting approach?","Replace everything","Confirm the symptom and follow safe basic checks","Ignore issue","b"]
+];
+
+const explanations = [
+  "Energy is stored in the electric field between the plates.",
+  "Separated charges create an electric field.",
+  "The dielectric insulates the plates while supporting an electric field.",
+  "Filter capacitors reduce ripple in a rectified supply.",
+  "Follow the equipment service documentation; residual voltage must be verified before handling or measurement.",
+  "Stored energy may remain even after equipment is unplugged.",
+  "A changing resistance reading is a screening observation, not proof of capacitance or condition.",
+  "A persistent low reading may indicate a short; isolate the component and verify the setup.",
+  "OL can reflect an out-of-range measurement or an open path; it alone does not prove component health.",
+  "Resistance-mode meters use a test stimulus that may charge the capacitor; behavior depends on the instrument and component.",
+  "Capacitor voltage cannot change instantaneously in an ideal circuit.",
+  "Defibrillators use energy-storage capacitors; servicing high-energy circuits requires authorized procedures.",
+  "An ideal capacitor blocks steady-state DC after charging, but can respond to changing voltage.",
+  "F denotes farad, the SI unit of capacitance.",
+  "Capacitance is measured in farads, often expressed in µF, nF or pF.",
+  "Failure to power on has many causes; capacitor faults may be one possibility.",
+  "Parallel circuit paths can alter readings. Use the approved isolation and test procedure.",
+  "Continuity alone cannot establish capacitance, leakage or equivalent series resistance.",
+  "A short may produce persistent low resistance; verify isolation and measurement setup.",
+  "A charging capacitor can show rising resistance, but the reading is not a capacitance measurement.",
+  "A meter with capacitance mode directly estimates capacitance; compare with the specified tolerance and test conditions.",
+  "Stored energy is released during discharge.",
+  "Capacitors can smooth supply ripple and filter signal frequencies.",
+  "Most aluminum electrolytic capacitors have a required polarity; bipolar types also exist.",
+  "Confirm the reported fault, follow safety instructions and systematically check likely causes."
 ];
 
 const container = document.getElementById("questions");
 
 questions.forEach((q,i)=>{
-  let html = `<div class="question"><p>${i+1}. ${q[0]}</p>`;
+  let html = `<fieldset class="question"><legend>${i+1}. ${q[0]}</legend>`;
   ["a","b","c"].forEach((opt,idx)=>{
-    html += `<label><input type="radio" name="q${i}" value="${opt}"> ${q[idx+1]}</label><br>`;
+    html += `<label><input type="radio" name="q${i}" value="${opt}"> ${q[idx+1]}</label>`;
   });
-  html += "</div>";
+  html += "</fieldset>";
   container.innerHTML += html;
 });
 
@@ -111,11 +145,13 @@ function gradeQuiz(){
   });
 
   const result = document.getElementById("result");
-  result.style.display = "block";
+  document.getElementById("scoreStatus").textContent = `Score: ${score} of ${questions.length}. Answer review follows.`;
   result.innerHTML = `
-    <h2>Your Score: ${score} / ${questions.length}</h2>
+    <h2 id="scoreHeading">Your Score: ${score} / ${questions.length}</h2>
     <p>${score >= 20 ? "Strong understanding." : score >= 12 ? "Good, but review key concepts." : "Review capacitor basics."}</p>
 
+    <h3>Answer review</h3>
+    ${questions.map((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`)?.value;return `<div class="review-item"><strong>${i+1}. ${q[0]}</strong><p>${selected===q[4]?"Correct":selected?"Incorrect":"Unanswered"} — Correct answer: ${q["abc".indexOf(q[4])+1]}</p><p>${explanations[i]}</p></div>`;}).join("")}
     <hr>
 
     <p><strong>Keep learning:</strong></p>
@@ -126,6 +162,7 @@ function gradeQuiz(){
       <li><a href="/browse-all-practice.html">Browse All Practice</a></li>
     </ul>
   `;
+  result.focus();
 }
 </script>
 

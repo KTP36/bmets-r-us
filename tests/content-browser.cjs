@@ -36,6 +36,32 @@ const results=[];
   const path=`/alaris/Alaris-Mission-0${n}-Guided.html`;if(n===2)await p.addInitScript(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify({1:{complete:true,firstScore:50}})));
   await go(p,path);assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),base+path);assert((await p.locator('meta[name=description]').getAttribute('content')).length>30);assert.doesNotMatch(await p.locator('body').innerText(),/private draft|publication rights not established|download unavailable/i);assert(await p.getByRole('link',{name:'BD Technical Support',exact:true}).count()>0);
  });
+ for(const n of [3,4])await test('alaris-metadata-'+n,async p=>{
+  const path=`/alaris/Alaris-Mission-0${n}-Guided.html`;
+  await go(p,path);assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://medskillbuilder.com'+path);assert((await p.locator('meta[name=description]').getAttribute('content')).length>30);
+ });
+ await test('capacitor-quiz-accessibility',async p=>{
+  await go(p,'/capacitor-quiz.html');
+  assert.equal(await p.locator('fieldset.question').count(),25);
+  const tenth=p.locator('fieldset.question').nth(9);
+  assert.match(await tenth.locator('legend').innerText(),/resistance-mode meter/);
+  await tenth.getByRole('radio').first().focus();await p.keyboard.press('Space');
+  await p.getByRole('button',{name:'Submit Quiz'}).click();
+  await p.getByRole('heading',{name:'Your Score: 1 / 25'}).waitFor();
+  assert.match(await p.getByRole('status').innerText(),/1 of 25/);
+  assert.equal(await p.locator('.review-item').count(),25);
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'result');
+ });
+ await test('lab-values-units',async p=>{
+  await go(p,'/lab-values-practice-quiz.html');
+  const units=['mEq/L','mEq/L','mg/dL','mg/dL','g/dL','cells/µL','/µL','mg/dL','mg/dL','mg/dL'];
+  for(let i=0;i<units.length;i++){
+   const options=p.locator('button.option');for(const label of await options.allTextContents())assert(label.includes(units[i]),'Missing units: '+label);
+   await options.nth([1,1,2,1,2,1,2,0,0,0][i]).click();
+   await p.getByRole('button',{name:'Next Question',exact:true}).click();
+  }
+  await p.getByText('10 / 10 (100%)',{exact:true}).waitFor();
+ });
  await test('meter-safety',async p=>{await go(p,'/short-vs-open-circuits.html');const summary=p.locator('summary').filter({hasText:'What would a meter tell you?'});if(!(await summary.evaluate(el=>el.parentElement.open)))await summary.click();await p.getByText('Meter safety:',{exact:true}).waitFor({state:'visible'});const body=await p.locator('body').innerText();assert.match(body,/verify absence of voltage/i);assert.match(body,/discharge capacitors/i);assert.match(body,/resistance or continuity testing/i)});
  await test('lab-values-keyboard',async p=>{
   await go(p,'/lab-values-practice-quiz.html');
