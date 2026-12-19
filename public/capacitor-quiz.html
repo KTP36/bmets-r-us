@@ -56,6 +56,7 @@ legend { font-weight:700; padding:0 6px; }
 <h1>Capacitor Quiz (25 Questions)</h1>
 
 <p>Test your understanding of capacitors, troubleshooting, and multimeter behavior.</p>
+<p>Educational practice only: follow the equipment service instructions and meter manual before testing. Reference: <a href="https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-capacitance">Fluke — How to measure capacitance</a>.</p>
 
 <form id="quiz">
 
@@ -71,9 +72,9 @@ legend { font-weight:700; padding:0 6px; }
 
 <script>
 const questions = [
-["What does a capacitor store?","Electrical energy","Heat","Resistance","a"],
+["An unplugged power supply still shows voltage across a filter capacitor. What best explains the reading?","The capacitor retained stored electrical energy","The meter is measuring equivalent series resistance","Capacitance automatically generates a new supply voltage","a"],
 ["Capacitors store energy in what field?","Magnetic","Electric","Thermal","b"],
-["What separates capacitor plates?","Wire","Dielectric","Air only","b"],
+["A capacitor’s insulating layer breaks down. Which electrical condition could result?","An increase in lead resistance only","Leakage or a short between the plates","A normal change in the meter’s display units","b"],
 ["Capacitors in power supplies help?","Increase voltage","Smooth voltage","Stop current","b"],
 ["Before measuring capacitance, what should you do?","Leave the circuit energized","Isolate power, safely discharge per service instructions and verify voltage","Switch directly to current mode","b"],
 ["Why dangerous after power off?","Hold charge","Create voltage","Explode always","a"],
@@ -82,26 +83,26 @@ const questions = [
 ["What does OL in resistance mode establish by itself?","The capacitor is good","Nothing conclusive until setup and range are checked","The capacitor is shorted","b"],
 ["Why can a resistance-mode meter reading change when connected to an isolated, safely discharged capacitor?","The meter’s test stimulus charges the capacitor","The meter directly measures capacitance in farads","The capacitor produces an independent supply voltage","a"],
 ["Capacitors oppose change in?","Voltage","Current","Resistance","a"],
-["Defibrillators use capacitors to?","Store energy","Filter air","Measure voltage","a"],
+["In a defibrillator, which component function enables energy to be delivered during a shock?","A voltage regulator continuously dissipates the shock energy","An energy-storage capacitor holds energy until commanded discharge","A transformer stores the entire shock energy after power is removed","b"],
 ["Capacitors block?","DC steady state","AC always","All signals","a"],
 ["Which symbol represents the SI unit of capacitance?","F","V","Ω","a"],
-["Capacitor unit?","Farad","Volt","Amp","a"],
+["A replacement specification calls for 0.10 µF. Which capacitance is equivalent?","10 nF","1,000 nF","100 nF","c"],
 ["Which symptom may warrant checking power-supply capacitors among other causes?","Stable voltage","Failure to power on","Normal circuit operation","b"],
-["Testing in circuit can cause?","Accurate results","False readings","No effect","b"],
-["Continuity test good for capacitors?","Always","Not ideal","Only method","b"],
+["A safely discharged capacitor measures higher than its rated value in circuit. What should you consider first?","Parallel circuit components may influence the reading","The capacitor’s voltage rating has increased","The capacitance reading confirms the capacitor is good","a"],
+["An isolated, safely discharged capacitor makes the continuity beeper sound briefly, then stops. What can you conclude?","The capacitance meets tolerance","The brief response alone does not establish capacitor health","The equivalent series resistance is within specification","b"],
 ["Shorted capacitor shows?","Low resistance","High resistance","OL","a"],
 ["During a resistance-mode screening test, what may appear as a capacitor charges?","Increasing displayed resistance","A direct capacitance measurement","A fixed zero reading","a"],
 ["Which multimeter mode directly measures capacitance on an isolated, safely discharged capacitor?","Voltage","Capacitance","Resistance","b"],
-["Capacitor releases energy when?","Charging","Discharging","Idle","b"],
-["Capacitors used for filtering?","Yes","No","Rarely","a"],
+["A capacitor in a DC circuit is supplying energy to a load after the source is removed. What is happening?","It is charging from the removed source","It is storing more energy as voltage falls","It is discharging its stored energy into the load","c"],
+["A rectified DC supply has excessive ripple under a specified load. Which suspect is reasonable to investigate?","A degraded filter capacitor, along with other possible causes","A normal filter capacitor proven good by continuity alone","A capacitor fault proven solely by the presence of ripple","a"],
 ["Most aluminum electrolytic capacitors are?","Polarized","Non-polarized","Resistors","a"],
 ["What is the first troubleshooting approach?","Replace everything","Confirm the symptom and follow safe basic checks","Ignore issue","b"]
 ];
 
 const explanations = [
-  "Energy is stored in the electric field between the plates.",
+  "A charged capacitor can retain energy after power is removed. Follow the equipment’s approved discharge procedure and verify the voltage before handling.",
   "Separated charges create an electric field.",
-  "The dielectric insulates the plates while supporting an electric field.",
+  "The dielectric normally insulates the plates. Breakdown can cause leakage or an internal short.",
   "Filter capacitors reduce ripple in a rectified supply.",
   "Follow the equipment service documentation; residual voltage must be verified before handling or measurement.",
   "Stored energy may remain even after equipment is unplugged.",
@@ -110,18 +111,18 @@ const explanations = [
   "OL can reflect an out-of-range measurement or an open path; it alone does not prove component health.",
   "Resistance-mode meters use a test stimulus that may charge the capacitor; behavior depends on the instrument and component.",
   "Capacitor voltage cannot change instantaneously in an ideal circuit.",
-  "Defibrillators use energy-storage capacitors; servicing high-energy circuits requires authorized procedures.",
+  "The capacitor stores energy for controlled delivery. High-energy defibrillator service requires authorized procedures and test equipment.",
   "An ideal capacitor blocks steady-state DC after charging, but can respond to changing voltage.",
   "F denotes farad, the SI unit of capacitance.",
-  "Capacitance is measured in farads, often expressed in µF, nF or pF.",
+  "One microfarad equals 1,000 nanofarads, so 0.10 µF equals 100 nF. Also match the required voltage rating, type and other specifications.",
   "Failure to power on has many causes; capacitor faults may be one possibility.",
-  "Parallel circuit paths can alter readings. Use the approved isolation and test procedure.",
-  "Continuity alone cannot establish capacitance, leakage or equivalent series resistance.",
+  "Other circuit paths can distort capacitance measurements. Follow approved isolation and test instructions before drawing conclusions.",
+  "A brief continuity response can reflect charging from the meter. It does not establish capacitance, leakage or equivalent series resistance.",
   "A short may produce persistent low resistance; verify isolation and measurement setup.",
   "A charging capacitor can show rising resistance, but the reading is not a capacitance measurement.",
   "A meter with capacitance mode directly estimates capacitance; compare with the specified tolerance and test conditions.",
-  "Stored energy is released during discharge.",
-  "Capacitors can smooth supply ripple and filter signal frequencies.",
+  "As a capacitor discharges through a load, its stored electrical energy decreases.",
+  "Reduced capacitance or increased equivalent series resistance can contribute to ripple, but other circuit or load faults can also cause it. Use the specified diagnostic procedure.",
   "Most aluminum electrolytic capacitors have a required polarity; bipolar types also exist.",
   "Confirm the reported fault, follow safety instructions and systematically check likely causes."
 ];

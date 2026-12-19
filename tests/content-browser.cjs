@@ -62,6 +62,41 @@ const results=[];
   }
   await p.getByText('10 / 10 (100%)',{exact:true}).waitFor();
  });
+ await test('alaris-model-references',async p=>{
+  for(const n of [2,3]){
+   await go(p,`/alaris/Alaris-Mission-0${n}-Guided.html`);
+   const note=p.locator('details').filter({has:p.locator('summary').filter({hasText:'Technical reference and safety notes'})}).first();
+   const text=await note.textContent();assert.match(text,n===2?/Model 8015 PC Unit/:/Model 8100 Pump Module/);
+   assert.doesNotMatch(text,/8110\s*\/\s*8120|plunger force|PCA adds/);
+   assert.match(text,/current authorized|current model\/revision/i);
+   const support=note.locator('a[href*="customer-support-contacts"]');assert.match(await support.textContent(),/BD Technical Support/);
+   if(n===3){const manual=note.locator('a[href*="Alaris-System-8015.pdf"]');assert.match(await manual.textContent(),/Model 8100/)}
+  }
+ });
+ await test('capacitor-scenario-answer-bank',async p=>{
+  await go(p,'/capacitor-quiz.html');
+  const fields=p.locator('fieldset.question');assert.equal(await fields.count(),25);
+  const expected='abbbbaabbaabaacbabaabcaab';
+  for(let i=0;i<expected.length;i++)await fields.nth(i).getByRole('radio').nth('abc'.indexOf(expected[i])).check();
+  await p.getByRole('button',{name:'Submit Quiz'}).click();
+  await p.getByRole('heading',{name:'Your Score: 25 / 25'}).waitFor();
+  assert.match(await p.locator('.review-item').nth(14).innerText(),/100 nF/);
+  assert.match(await p.locator('.review-item').nth(17).innerText(),/does not establish/);
+ });
+ await test('clinical-rationale-accuracy',async p=>{
+  await go(p,'/rn-practice-questions.html');
+  const lab=p.locator('.question-card').filter({hasText:'Which lab result should the nurse report first?'});
+  assert.match(await lab.innerText(),/6\.4 mEq\/L can cause life-threatening dysrhythmias/);
+  assert.match(await lab.innerText(),/urgent ECG/);
+  assert.match(await lab.innerText(),/without delaying urgent assessment/);
+  await go(p,'/vital-signs-practice-quiz.html');
+  const vital=await p.evaluate(()=>questions.find(q=>q.question==='Which quantity does a pulse oximeter estimate?'));
+  assert.equal(vital.options[vital.answer],'Oxygen saturation');
+  assert.match(vital.explanation,/estimates peripheral arterial hemoglobin oxygen saturation \(SpO₂\)/);
+  await go(p,'/lab-values-practice-quiz.html');
+  const wbc=await p.evaluate(()=>questions.find(q=>q.question.includes('white blood cell')));
+  assert.match(wbc.explanation,/cells\/µL/);assert.doesNotMatch(wbc.explanation,/mcL/);
+ });
  await test('meter-safety',async p=>{await go(p,'/short-vs-open-circuits.html');const summary=p.locator('summary').filter({hasText:'What would a meter tell you?'});if(!(await summary.evaluate(el=>el.parentElement.open)))await summary.click();await p.getByText('Meter safety:',{exact:true}).waitFor({state:'visible'});const body=await p.locator('body').innerText();assert.match(body,/verify absence of voltage/i);assert.match(body,/discharge capacitors/i);assert.match(body,/resistance or continuity testing/i)});
  await test('lab-values-keyboard',async p=>{
   await go(p,'/lab-values-practice-quiz.html');
