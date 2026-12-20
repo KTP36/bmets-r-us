@@ -1,0 +1,82 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const http=require('node:http'), fs=require('node:fs'), path=require('node:path');
+const root=path.resolve(__dirname,'../public');
+const server=http.createServer((req,res)=>{
+ const target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404);res.end();return;}
+ res.setHeader('Content-Type',target.endsWith('.html')?'text/html; charset=utf-8':target.endsWith('.js')?'text/javascript':'application/octet-stream');fs.createReadStream(target).pipe(res);
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+ let passed=0,failed=0;
+ async function test(name,fn){const context=await browser.newContext({viewport:{width:390,height:844}});const p=await context.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));try{await fn(p);assert.deepEqual(errors,[]);passed++;console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name,e)}finally{await context.close()}}
+ const go=(p,url)=>p.goto(base+url,{waitUntil:'domcontentloaded'});
+ await test('lab-cheat-sheet-ranges-and-review',async p=>{
+  await go(p,'/normal-lab-values-cheat-sheet.html');const body=await p.locator('body').innerText();
+  assert.equal((body.match(/1\.7–2\.2 mg\/dL \(0\.70–0\.91 mmol\/L\)/g)||[]).length,2);
+  assert.match(body,/G1 and G2 alone do not establish CKD/);assert.match(body,/at least 3 months/);
+  assert.equal(await p.locator('.question-card').count(),10);
+  assert.equal(await p.locator('a[href*="medlineplus.gov/ency/article/003487"]').count(),1);
+ });
+ for(const name of ['appointment-scheduling','billing','reimbursement','front-office'])await test('ma-sources-'+name,async p=>{
+  const url='/medical-assistant-'+name+'.html';await go(p,url);
+  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://medskillbuilder.com'+url);
+  assert((await p.locator('meta[name=description]').getAttribute('content')).length>30);
+  const sec=p.locator('section[aria-labelledby=sources-scope]');assert.match(await sec.innerText(),/fictional/);assert.equal(await sec.locator('a[href*="cms.gov"]').count(),1);assert.equal(await sec.locator('a[href*="hhs.gov"]').count(),1);
+ });
+ await test('meter-all-answers',async p=>{
+  await go(p,'/multimeter-quiz.html');const fields=p.locator('fieldset.question');assert.equal(await fields.count(),25);
+  const keys=['b','a','c','a','a','a','a','b','a','a','a','a','b','a','a','a','a','b','b','b','a','a','a','a','a'];
+  for(let i=0;i<keys.length;i++)await fields.nth(i).locator('input[value='+keys[i]+']').check();
+  await p.getByRole('button',{name:'Submit Quiz'}).click();assert.match(await p.locator('#scoreText').innerText(),/25 out of 25/);
+  assert.equal(await p.locator('p[id^=review-q]:visible').count(),25);
+ });
+ await test('ma-module-eight-assessment',async p=>{
+  await go(p,'/medical-assistant-module-8.html');const fields=p.locator('fieldset.question');assert.equal(await fields.count(),15);
+  assert.match(await fields.nth(8).innerText(),/discharge instructions/);assert.match(await fields.nth(10).innerText(),/Read back/);
+  assert.equal(await fields.nth(8).getAttribute('data-answer'),'b');assert.equal(await fields.nth(10).getAttribute('data-answer'),'a');
+ });
+ await test('drug-calculation-six-levels',async p=>{
+  await go(p,'/drug-calculation-quiz.html');let bank=await p.evaluate(()=>quizQuestions);
+  assert.equal(bank.length,31);assert.equal(bank.filter(q=>q.level.startsWith('Level 6:')).length,6);
+  assert(bank.slice(25).every(q=>q.level.startsWith('Level 6:')));
+  for(const q of bank){await p.getByRole('button',{name:q.answer,exact:true}).click();await p.locator('#nextBtn').click()}
+  assert.equal(await p.locator('#finalScore').innerText(),'31/31');
+  await p.evaluate(()=>restartQuiz());assert.match(await p.locator('#questionCounter').innerText(),/Question 1 of 31/);
+ });
+ await test('surgical-assessment-three-and-six',async p=>{
+  await go(p,'/surgical-technologist-academy.html');
+  await p.evaluate(()=>{localStorage.setItem(KEY,JSON.stringify({modules:{2:{passed:true},5:{passed:true}},capstone:{}}));renderModules()});
+  for(const n of [3,6]){
+   await p.locator('.open-btn[data-module="'+n+'"]').click();const bank=await p.evaluate(n=>ACADEMY_DATA.modules.find(m=>m.n===n).quiz,n);
+   assert.equal(bank.length,15);assert(bank.filter(q=>q.length>=4).length>=6);
+   const keys=await p.evaluate(()=>QUESTION_KEYS.q);
+   for(let i=0;i<keys.length;i++)await p.locator('input[name=q'+i+'][value="'+keys[i]+'"]').check();
+   await p.locator('#submitQuiz').click();assert.match(await p.locator('#quizResult').innerText(),/15\/15/);assert.match(await p.locator('#quizResult').innerText(),/Assessment review/);await p.locator('#closeModule').click();
+  }
+ });
+ await test('alaris-four-model-reference-and-resume',async p=>{
+  const url='/alaris/Alaris-Mission-04-Guided.html';await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await p.locator('#guideNext').isVisible(),false);
+  await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify({1:{complete:true},2:{complete:true},3:{complete:true}})));
+  await p.reload({waitUntil:'domcontentloaded'});const ref=p.locator('details').filter({hasText:'Technical reference and safety notes'});
+  assert.match(await ref.textContent(),/Model 8110 Syringe Module/);assert.doesNotMatch(await ref.textContent(),/2022 table|PCA adds/);assert.equal(await ref.getByText('BD Technical Support',{exact:true}).count(),1);
+  await p.locator('#guideNext').click();await p.locator('#guideNext').click();assert.match(await p.locator('#guideStatus').innerText(),/Station 2 of 8/);
+  await p.reload({waitUntil:'domcontentloaded'});assert.match(await p.locator('#guideStatus').innerText(),/Station 2 of 8 · 1 completed/);
+  for(let i=1;i<7;i++)await p.locator('#guideNext').click();
+  assert.equal(await p.locator('#guideNext').isDisabled(),true);
+  for(const cb of await p.locator('#checks input').all())await cb.check();
+  await p.reload({waitUntil:'domcontentloaded'});assert.equal(await p.locator('#checks input:checked').count(),4);await p.locator('#guideNext').click();
+  const current=()=>p.evaluate(()=>Q.find(q=>q[0]===document.querySelector('#msb-guided-assessment h2').textContent));
+  let q=await current();await p.locator('input[name=guided-answer][value="'+q[2]+'"]').check();await p.locator('#guideSubmit').click();
+  await p.reload({waitUntil:'domcontentloaded'});assert.match(await p.locator('#guideStatus').innerText(),/1 of 12 answered/);
+  for(let i=1;i<12;i++){q=await current();await p.locator('input[name=guided-answer][value="'+(i===1?(q[2]+1)%4:q[2])+'"]').check();await p.locator('#guideSubmit').click();await p.getByRole('button',{name:i===11?'View results':'Continue to next question',exact:true}).click()}
+  assert.match(await p.locator('#msb-guided-assessment').innerText(),/Overall mastery: 11 \/ 12/);
+  await p.reload({waitUntil:'domcontentloaded'});await p.getByRole('button',{name:'Retake missed questions'}).click();q=await current();await p.locator('input[name=guided-answer][value="'+q[2]+'"]').check();await p.locator('#guideSubmit').click();await p.getByRole('button',{name:'View results'}).click();
+  await p.getByRole('link',{name:'Continue to Mission 5'}).waitFor();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[4].complete),true);
+  p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).first().click();await p.locator('#guideNext').waitFor();assert.match(await p.locator('#guideStatus').innerText(),/Start here/);
+ });
+ try{const {moduleOneQuestions:q}=await import('../src/academy/medication/medicationAcademyData.js');assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/ask another student to guess|administer half of each/i);passed++;console.log('PASS medication-safety-assessment')}catch(e){failed++;console.error('FAIL medication-safety-assessment',e)}
+ await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

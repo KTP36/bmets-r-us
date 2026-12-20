@@ -25,6 +25,8 @@ jobs:
         if: ${{ !cancelled() && steps.alaris.outcome != 'skipped' }}
       - run: node tests/content-browser.cjs
         if: ${{ !cancelled() && steps.alaris.outcome != 'skipped' }}
+      - run: node tests/daily-qa-browser.cjs
+        if: ${{ !cancelled() && steps.alaris.outcome != 'skipped' }}
       - name: Publish content test summary
         if: always()
         run: |

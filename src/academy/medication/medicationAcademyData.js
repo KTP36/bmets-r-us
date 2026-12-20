@@ -170,17 +170,15 @@ export const moduleOneScenarios = [
 
 export const moduleOneQuestions = [
   {
-    question:
-      "A medication package looks different from what you usually see, but the name appears similar. What is the safest next action?",
-    options: [
-      "Administer it because the name is close",
-      "Verify the full label, strength, dosage form, route, and order",
-      "Ask the patient whether it looks familiar",
-      "Remove it from the package to compare color",
+    "question": "A newly stocked carton has a different appearance and the barcode scanner reports a mismatch with the verified order. What should the clinician do?",
+    "options": [
+      "Use the manual override after confirming the generic name only",
+      "Stop, compare the full label and verified order, and resolve the mismatch using the authorized workflow",
+      "Compare the carton with a previous package and proceed if they look similar",
+      "Scan another carton with the same strength to complete the electronic check"
     ],
-    answer: 1,
-    explanation:
-      "Unexpected appearance should trigger complete verification rather than an assumption.",
+    "answer": 1,
+    "explanation": "A scanner mismatch is an unresolved safety signal. Verify the complete product and order; follow the authorized discrepancy procedure rather than bypassing the safeguard."
   },
   {
     "question": "Two patients share the same name. The wristband name matches the order, but the date of birth differs. What should happen next?",
@@ -194,17 +192,15 @@ export const moduleOneQuestions = [
     "explanation": "A matching name does not resolve a conflicting identifier. Verify the correct patient and order before proceeding."
   },
   {
-    question:
-      "Why is route of administration a critical medication check?",
-    options: [
-      "It determines the medication price",
-      "The same medication may have dosage forms that are not interchangeable",
-      "It only matters for controlled substances",
-      "It replaces the need to verify the dose",
+    "question": "An order specifies an extended-release oral tablet, but the available product has the same name and strength with an immediate-release label. What is appropriate?",
+    "options": [
+      "Use the same schedule because the total labeled strength matches",
+      "Withhold substitution and obtain the correct dosage form or an authorized clarification",
+      "Crush the extended-release product if it becomes available without checking instructions",
+      "Ask the patient whether they prefer the available formulation"
     ],
-    answer: 1,
-    explanation:
-      "Different routes and dosage forms can have different absorption, concentration, and safety requirements.",
+    "answer": 1,
+    "explanation": "Release characteristics may affect absorption and dosing. A name and strength match does not establish formulation interchangeability."
   },
   {
     "question": "An insulin dose is ready. The current order differs from the dose recorded on the previous shift, and the required independent check has not occurred. What is the safest next step?",
@@ -229,17 +225,15 @@ export const moduleOneQuestions = [
     "explanation": "Tall Man lettering helps distinguish similar names but does not replace full verification. Matching strength is insufficient."
   },
   {
-    question:
-      "An order could reasonably be read as either of two medications. What should happen first?",
-    options: [
-      "Choose the more common medication",
-      "Ask another student to guess",
-      "Clarify the order through the appropriate clinical process",
-      "Administer half of each",
+    "question": "A handwritten order is scanned into the chart and the medication name could be read as either of two drugs with different indications. The electronic medication record has not been reconciled. What is the safest response?",
+    "options": [
+      "Select the drug matching the documented diagnosis and reconcile later",
+      "Use the drug from the previous admission's medication list",
+      "Pause and obtain an unambiguous verified order through the approved clarification process",
+      "Ask pharmacy to dispense whichever drug is stocked until clarification arrives"
     ],
-    answer: 2,
-    explanation:
-      "Ambiguous orders must be clarified rather than interpreted by guessing.",
+    "answer": 2,
+    "explanation": "The diagnosis and prior history can inform clarification but do not authorize inference. Resolve an ambiguous order before preparation or administration."
   },
   {
     "question": "The verified order specifies a 10 mg tablet. The retrieved package contains 100 mg tablets of the same drug. What is the appropriate response?",
@@ -264,17 +258,15 @@ export const moduleOneQuestions = [
     "explanation": "An intercepted error can reveal system vulnerabilities even without patient exposure or harm."
   },
   {
-    question:
-      "Which action best reduces the risk of look-alike or sound-alike medication errors?",
-    options: [
-      "Reading only the first three letters",
-      "Relying on package color",
-      "Comparing the complete name, dose, route, indication, and patient",
-      "Selecting the first search result",
+    "question": "Two similar-name medicines appear next to each other in an automated dispensing cabinet. The first has the expected strength and the second matches the full name in the order. What process best prevents a selection error?",
+    "options": [
+      "Select the first item and confirm dose at the bedside",
+      "Use the cabinet location to identify the intended medicine",
+      "Verify the full name, strength, form, route and patient order before selecting and again per workflow",
+      "Retrieve both items and let the next clinician decide"
     ],
-    answer: 2,
-    explanation:
-      "A complete comparison helps detect confusion that a partial glance may miss.",
+    "answer": 2,
+    "explanation": "Full label-to-order verification at required points reduces look-alike/sound-alike errors. Location and strength alone are not reliable."
   },
   {
     "question": "The chart lists a serious allergy to the ordered medication, but the patient says they do not remember the reaction. What is the safest next step?",
@@ -288,30 +280,26 @@ export const moduleOneQuestions = [
     "explanation": "An unresolved serious allergy requires clarification through the clinical team; uncertainty does not establish safety."
   },
   {
-    question:
-      "A medication is ordered orally, but the available product is labeled for injection. What is the safest response?",
-    options: [
-      "Give it orally because the drug name matches",
-      "Change the route on the order",
-      "Stop and obtain clarification or the correct dosage form",
-      "Dilute the injectable product in water",
+    "question": "A patient has difficulty swallowing. The verified order specifies an intact oral tablet. A colleague suggests crushing it, but the formulation instructions have not been checked. What should happen?",
+    "options": [
+      "Crush and mix with food because the oral route is unchanged",
+      "Ask the patient whether the tablet has been crushed previously",
+      "Pause and verify whether alteration is permitted; obtain an authorized alternative if needed",
+      "Change to a liquid with the same name and administer at the same volume"
     ],
-    answer: 2,
-    explanation:
-      "The dosage form and route must match the verified order and approved administration method.",
+    "answer": 2,
+    "explanation": "Altering a dosage form can change exposure or safety. Verify formulation instructions and obtain authorized clarification before making a change."
   },
   {
-    question:
-      "Which situation most strongly requires a pause and recheck?",
-    options: [
-      "The order, label, and patient information all match",
-      "The calculated dose is far outside the expected range",
-      "The medication is in its original package",
-      "The patient states two identifiers",
+    "question": "A calculated volume is ten times the volume used in the previous verified dose, although the written order appears unchanged. The concentration on the new vial differs. What is the best response?",
+    "options": [
+      "Use the previous volume because the dose is unchanged",
+      "Pause, verify units and concentration, recalculate, and resolve any discrepancy before administration",
+      "Use the new volume because it was calculated from the label",
+      "Average the two volumes and ask pharmacy to confirm afterward"
     ],
-    answer: 1,
-    explanation:
-      "An unexpectedly high or low dose may indicate an ordering, transcription, or calculation issue.",
+    "answer": 1,
+    "explanation": "A changed concentration can change volume. Verify units, current order and calculation, and resolve unexpected results before administration."
   },
   {
     "question": "A second clinician is asked to perform a required independent double-check of a high-alert medication. The first clinician offers their calculated dose before the check begins. What is the best approach?",
@@ -325,30 +313,26 @@ export const moduleOneQuestions = [
     "explanation": "An independent check requires separate verification of the elements specified by policy before comparing findings."
   },
   {
-    question:
-      "Which statement about medication errors is most accurate?",
-    options: [
-      "Only errors that cause harm should be reported",
-      "Near misses and unsafe conditions can reveal system weaknesses",
-      "Medication errors are always caused by one careless person",
-      "Packaging and labeling never contribute to errors",
+    "question": "The same wrong-strength product is intercepted twice during preparation this week. Neither dose reaches a patient. What is the best system response?",
+    "options": [
+      "Record the second incident only if a patient receives the dose",
+      "Report both near misses through policy and examine storage, selection and packaging factors",
+      "Remind the individual clinician without evaluating the process",
+      "Change the medication record to reflect the stocked strength"
     ],
-    answer: 1,
-    explanation:
-      "Near misses and hazards can identify process problems before harm occurs.",
+    "answer": 1,
+    "explanation": "Repeated near misses are signals of system vulnerabilities. Formal reporting and process review can identify safeguards before harm occurs."
   },
   {
-    question:
-      "What should guide medication administration in actual clinical practice?",
-    options: [
-      "A social media video",
-      "Personal preference",
-      "Organizational policy, authorized scope of practice, and the verified order",
-      "Package color",
+    "question": "A clinician requests a medication task that falls outside your authorized role, even though you have practiced it in a simulation. What determines the appropriate next action?",
+    "options": [
+      "Perform it if the requesting clinician remains nearby",
+      "Perform it if a colleague with the same job title has done it",
+      "Clarify authorization, scope, competency and the verified order before taking action",
+      "Perform it if the patient agrees and document afterward"
     ],
-    answer: 2,
-    explanation:
-      "Clinical practice must follow authorized scope, organizational policy, and verified orders.",
+    "answer": 2,
+    "explanation": "Simulation experience and consent do not expand scope. Follow applicable law, competency requirements, policy and verified orders."
   },
 ];
 

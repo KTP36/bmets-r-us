@@ -297,8 +297,8 @@
       <a class="cta-btn secondary" href="#study-tips">Study Tips</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><strong>25</strong><span>Medication math questions</span></div>
-      <div class="hero-stat"><strong>5</strong><span>Difficulty levels</span></div>
+      <div class="hero-stat"><strong>31</strong><span>Medication math questions</span></div>
+      <div class="hero-stat"><strong>6</strong><span>Difficulty levels</span></div>
       <div class="hero-stat"><strong>Free</strong><span>No login required</span></div>
     </div>
   </header>
@@ -330,7 +330,7 @@
 
     <div id="quizArea">
       <div class="progress-row">
-        <span id="questionCounter">Question 1 of 25</span>
+        <span id="questionCounter">Question 1 of 31</span>
         <span id="scoreCounter">Score: 0</span>
       </div>
       <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
@@ -646,7 +646,13 @@ const questions = [
     choices: ["2 vials", "3 vials", "4 vials", "5 vials"],
     answer: "4 vials",
     explanation: "Convert 2 g to 2000 mg. 2000 ÷ 500 = 4 vials."
-  }
+  },
+  {"level":"Level 6: Safety and Reasonableness","question":"A fictional medication order is 12 mg/kg/dose for an 18 kg learner case. The supplied reference range is 10–15 mg/kg/dose. The label reads 120 mg/5 mL. What amount is calculated?","choices":["7.5 mL","9 mL","10.8 mL","Hold because the dose is outside the stated range"],"answer":"9 mL","explanation":"12 × 18 = 216 mg. The stated range is 180–270 mg per dose. 216 × 5 ÷ 120 = 9 mL. This is a fictional exercise, not real medication guidance."},
+  {"level":"Level 6: Safety and Reasonableness","question":"A fictional order is 25 mg/kg/dose for a 20 kg patient. The supplied reference is 10–15 mg/kg/dose. What is the safest decision?","choices":["Give 500 mg because the calculation is correct","Give the maximum reference dose without authorization","Hold and clarify the order with the authorized clinician/pharmacist","Round to 400 mg and administer"],"answer":"Hold and clarify the order with the authorized clinician/pharmacist","explanation":"The order calculates to 500 mg, above the stated 200–300 mg range. Do not independently change or administer an unclear/out-of-range order."},
+  {"level":"Level 6: Safety and Reasonableness","question":"A fictional order reads 0.2 mg; the label reads 100 mcg/mL. What volume is calculated?","choices":["0.002 mL","0.2 mL","2 mL","20 mL"],"answer":"2 mL","explanation":"0.2 mg = 200 mcg; 200 mcg ÷ 100 mcg/mL = 2 mL. Match units before dividing."},
+  {"level":"Level 6: Safety and Reasonableness","question":"Which documentation expresses a fictional dose of one-half milligram safely?","choices":[".5 mg","0.50 mg","0.5 mg","00.50 mg"],"answer":"0.5 mg","explanation":"Use a leading zero for doses below one and avoid a trailing zero so the decimal is not easily misread."},
+  {"level":"Level 6: Safety and Reasonableness","question":"A fictional order specifies 2 mg. The label is 4 mg/mL, but the prepared syringe is marked 2 mL. What should you do?","choices":["Administer 2 mL because it matches the number in the order","Stop and reconcile the discrepancy before administration","Administer half the syringe without any additional verification","Relabel the syringe as 2 mg and proceed"],"answer":"Stop and reconcile the discrepancy before administration","explanation":"The calculated volume is 2 ÷ 4 = 0.5 mL; 2 mL contains 8 mg. Resolve the discrepancy using the approved medication verification process."},
+  {"level":"Level 6: Safety and Reasonableness","question":"A fictional calculation gives 0.06 mL. The available syringe is marked in 0.1 mL increments. What should you do?","choices":["Round to 0.1 mL and administer","Estimate by eye between marks","Obtain an appropriate measurement method and clarify with pharmacy as needed","Multiply the volume by ten so it fits the scale"],"answer":"Obtain an appropriate measurement method and clarify with pharmacy as needed","explanation":"The device cannot reliably measure the calculated amount as marked. Obtain an appropriate device or pharmacy-prepared dose under approved policy rather than rounding or estimating."}
 ];
 
 let currentQuestion = 0;
@@ -662,7 +668,8 @@ function shuffle(array) {
   return copy;
 }
 
-let quizQuestions = shuffle(questions);
+function orderedQuiz(){return [...new Set(questions.map(q=>q.level.match(/^Level (\d+)/)[1]))].flatMap(level=>shuffle(questions.filter(q=>q.level.startsWith('Level '+level+':'))));}
+let quizQuestions = orderedQuiz();
 
 function loadQuestion(moveFocus = false) {
   answered = false;
@@ -758,7 +765,7 @@ function restartQuiz() {
   currentQuestion = 0;
   score = 0;
   answered = false;
-  quizQuestions = shuffle(questions);
+  quizQuestions = orderedQuiz();
   document.getElementById("quizArea").style.display = "block";
   document.getElementById("scoreCard").className = "score-card";
   loadQuestion(true);
