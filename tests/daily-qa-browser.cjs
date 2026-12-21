@@ -77,6 +77,38 @@ const server=http.createServer((req,res)=>{
   await p.getByRole('link',{name:'Continue to Mission 5'}).waitFor();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[4].complete),true);
   p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).first().click();await p.locator('#guideNext').waitFor();assert.match(await p.locator('#guideStatus').innerText(),/Start here/);
  });
+
+ for(const width of [1280,390])await test('alaris-five-reference-resume-mastery-'+width,async p=>{
+  await p.setViewportSize({width,height:900});
+  const url='/alaris/Alaris-Mission-05-Guided.html',screen=p.locator('#screen');
+  const reload=()=>p.reload({waitUntil:'domcontentloaded'});
+  const click=name=>screen.getByRole('button',{name,exact:true}).click();
+  const heading=async text=>{await screen.getByRole('heading',{name:text,exact:true}).waitFor()};
+  await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await screen.isVisible(),false);
+  await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify(Object.fromEntries([1,2,3,4].map(n=>[n,{complete:true}])))));
+  await reload();
+  const ref=p.locator('details').filter({hasText:'Technical reference and safety notes'});
+  assert.match(await ref.textContent(),/PC Unit \(8015\) and Pump Module \(8100\)/);assert.doesNotMatch(await ref.textContent(),/8110|8120|2022 table/);
+  assert.equal(await screen.locator('img').getAttribute('alt'),'Front view of an Alaris PC Unit with two attached Pump Modules');
+  assert.doesNotMatch(JSON.stringify(await p.evaluate(()=>[stations,Q])),/IDA-5/);assert.match(JSON.stringify(await p.evaluate(()=>Q[4])),/IDA-6/);
+  await click('Start mission →');await click('Complete station · Next →');await reload();await heading('8015 PC Unit');assert.match(await p.locator('#status').innerText(),/9%/);
+  for(let i=0;i<6;i++)await click('Complete station · Next →');
+  await click('Complete station · Start PM →');await heading('Simulated PM checklist');
+  const checks=screen.locator('input[type=checkbox]');for(let i=0;i<4;i++)await checks.nth(i).check();
+  await reload();assert.equal(await screen.locator('input:checked').count(),4);assert.equal(await screen.getByRole('button',{name:'Begin assessment →'}).isDisabled(),true);
+  for(let i=4;i<10;i++)await checks.nth(i).check();await click('Begin assessment →');
+  const answer=async correct=>{const k=await p.evaluate(()=>Q[queue[pos]][2]);await screen.locator('input[value="'+(correct?k:(k+1)%4)+'"]').check();await click('Submit answer')};
+  await answer(false);await reload();assert.match(await screen.locator('.eyebrow').innerText(),/QUESTION 2 OF 15/);
+  await answer(true);await reload();assert.match(await screen.locator('.eyebrow').innerText(),/QUESTION 3 OF 15/);assert.equal(await p.evaluate(()=>master.size),1);
+  for(let i=2;i<15;i++){await answer(true);if(i<14)await click('Next question →');else await reload()}
+  await heading('Review and retry');assert.match(await screen.innerText(),/14 of 15 questions/);await click('Retake missed questions →');await answer(true);await reload();await heading('Mission mastered');
+  await screen.getByRole('link',{name:'Continue to Mission 6 →'}).waitFor();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[5].complete),true);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).click();await heading('Welcome to the bench');
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[5].complete),true);
+  await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-mission-05-draft-v1','{"stage":3}'));await reload();await heading('Welcome to the bench');
+  await p.evaluate(()=>localStorage.removeItem('medskillbuilder-alaris-progress-v1'));await reload();await p.locator('#msb-lock').waitFor();assert.equal(await screen.isVisible(),false);
+ });
  try{const {moduleOneQuestions:q}=await import('../src/academy/medication/medicationAcademyData.js');assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/ask another student to guess|administer half of each/i);passed++;console.log('PASS medication-safety-assessment')}catch(e){failed++;console.error('FAIL medication-safety-assessment',e)}
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
