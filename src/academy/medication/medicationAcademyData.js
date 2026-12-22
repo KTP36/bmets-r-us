@@ -511,140 +511,170 @@ export const moduleTwoScenarios = [
 
 export const moduleTwoQuestions = [
   {
-    question: "A pharmacologic class may be defined using which features?",
-    options: [
-      "Mechanism, physiologic effect, or chemical structure",
-      "Package color only",
-      "Manufacturer location only",
-      "Tablet price only",
+    "question": "Two drugs have different chemical structures but both inhibit the same enzyme. What is the most accurate classification decision?",
+    "options": [
+      "Classify them separately based on chemical structure alone",
+      "They may share a mechanism-based pharmacologic class; verify the established classification",
+      "Classify them by route of administration",
+      "Classify them by identical indications only"
     ],
-    answer: 0,
-    explanation:
-      "FDA describes pharmacologic class using mechanism of action, physiologic effect, chemical structure, or combinations of these attributes.",
+    "answer": 1,
+    "explanation": "Pharmacologic classes may reflect mechanism, physiologic effects, chemical structure, or combinations. The established classification should be verified."
   },
   {
-    question: "Which suffix is a common clue for many beta blockers?",
-    options: ["-olol", "-pril", "-statin", "-cycline"],
-    answer: 0,
-    explanation:
-      "Many beta blockers, such as metoprolol and propranolol, end in -olol.",
-  },
-  {
-    question: "Which suffix is commonly associated with statins?",
-    options: ["-sartan", "-statin", "-prazole", "-cillin"],
-    answer: 1,
-    explanation:
-      "Atorvastatin, rosuvastatin, and simvastatin are examples of statins.",
-  },
-  {
-    question: "Which class helps remove extra sodium and water from the body?",
-    options: ["Diuretics", "Antifungals", "Statins", "Antivirals"],
-    answer: 0,
-    explanation:
-      "Diuretics increase removal of sodium and water, which can reduce circulating fluid volume.",
-  },
-  {
-    question: "Which class commonly keeps blood vessels from narrowing through the renin-angiotensin system?",
-    options: [
-      "ACE inhibitors or ARBs",
-      "Antacids",
-      "Antihistamines",
-      "Antifungals",
+    "question": "A learner recognizes the -olol stem in carvedilol. How should that clue be used?",
+    "options": [
+      "Treat it as evidence that carvedilol and metoprolol have equivalent doses",
+      "Use it to infer that the medicine has no relevant contraindications",
+      "Consider it a beta-blocker clue, then verify the specific drug, order and monitoring requirements",
+      "Classify it as a calcium channel blocker until the dose is known"
     ],
-    answer: 0,
-    explanation:
-      "ACE inhibitors and ARBs affect the renin-angiotensin system and help reduce vessel narrowing.",
+    "answer": 2,
+    "explanation": "Name stems help recognize classes, but individual indications, doses and precautions differ."
   },
   {
-    question: "Which medication is most likely a beta blocker?",
-    options: ["Metoprolol", "Lisinopril", "Atorvastatin", "Omeprazole"],
-    answer: 0,
-    explanation:
-      "Metoprolol is a beta blocker; its -olol ending is a useful clue.",
+    "question": "Which suffix is commonly associated with statins?",
+    "options": [
+      "-sartan",
+      "-statin",
+      "-prazole",
+      "-cillin"
+    ],
+    "answer": 1,
+    "explanation": "Atorvastatin, rosuvastatin, and simvastatin are examples of statins."
   },
   {
-    question: "Which medication is most likely an ACE inhibitor?",
-    options: ["Amlodipine", "Lisinopril", "Furosemide", "Rosuvastatin"],
-    answer: 1,
-    explanation:
-      "Lisinopril is an ACE inhibitor and ends in the common -pril stem.",
+    "question": "A patient with fluid overload has an order for furosemide. Which mechanism best matches the treatment goal?",
+    "options": [
+      "Increasing renal sodium and water excretion",
+      "Blocking angiotensin II receptors to reduce vasoconstriction",
+      "Blocking beta receptors to reduce cardiac workload",
+      "Reducing cholesterol synthesis in the liver"
+    ],
+    "answer": 0,
+    "explanation": "Furosemide is a loop diuretic; its sodium and water excretion effect is the relevant mechanism."
   },
   {
-    question: "Which medication is most likely a statin?",
-    options: ["Losartan", "Atorvastatin", "Metformin", "Albuterol"],
-    answer: 1,
-    explanation:
-      "Atorvastatin is an HMG-CoA reductase inhibitor, commonly called a statin.",
+    "question": "A patient has a new order for losartan. Which mechanism should the learner verify?",
+    "options": [
+      "Inhibition of cholesterol synthesis",
+      "Blockade of beta receptors",
+      "Inhibition of the sodium-potassium-chloride cotransporter",
+      "Blockade of angiotensin II receptors"
+    ],
+    "answer": 3,
+    "explanation": "Losartan is an ARB. Its mechanism differs from ACE inhibition, beta blockade and diuretic action."
   },
   {
-    question: "Which class is commonly used to reduce pain and inflammation?",
-    options: ["NSAIDs", "Antivirals", "Diuretics", "Statins"],
-    answer: 0,
-    explanation:
-      "NSAIDs are commonly used for pain and inflammation, although risks differ among patients and products.",
+    "question": "Which medication is most likely a beta blocker?",
+    "options": [
+      "Metoprolol",
+      "Lisinopril",
+      "Atorvastatin",
+      "Omeprazole"
+    ],
+    "answer": 0,
+    "explanation": "Metoprolol is a beta blocker; its -olol ending is a useful clue."
   },
   {
-    question: "Which class carries important sedation and respiratory-depression concerns?",
-    options: ["Opioids", "Statins", "Antifungals", "ACE inhibitors"],
-    answer: 0,
-    explanation:
-      "Opioids can cause sedation and respiratory depression and require careful use and monitoring.",
+    "question": "Which medication is most likely an ACE inhibitor?",
+    "options": [
+      "Amlodipine",
+      "Lisinopril",
+      "Furosemide",
+      "Rosuvastatin"
+    ],
+    "answer": 1,
+    "explanation": "Lisinopril is an ACE inhibitor and ends in the common -pril stem."
   },
   {
-    question: "Antibiotics are intended to treat:",
-    options: [
+    "question": "Which medication is most likely a statin?",
+    "options": [
+      "Losartan",
+      "Atorvastatin",
+      "Metformin",
+      "Albuterol"
+    ],
+    "answer": 1,
+    "explanation": "Atorvastatin is an HMG-CoA reductase inhibitor, commonly called a statin."
+  },
+  {
+    "question": "Which class is commonly used to reduce pain and inflammation?",
+    "options": [
+      "NSAIDs",
+      "Antivirals",
+      "Diuretics",
+      "Statins"
+    ],
+    "answer": 0,
+    "explanation": "NSAIDs are commonly used for pain and inflammation, although risks differ among patients and products."
+  },
+  {
+    "question": "A patient receiving an opioid for acute pain becomes unusually sleepy and has slowed breathing. Which action best fits the class-specific risk?",
+    "options": [
+      "Document pain improvement and reassess at the routine interval",
+      "Assess breathing and responsiveness immediately and escalate using the emergency protocol",
+      "Review the medication's renal dosing at the next scheduled round",
+      "Focus on the patient's blood pressure without assessing ventilation"
+    ],
+    "answer": 1,
+    "explanation": "Opioid-related sedation and respiratory depression can be urgent; assess ventilation and responsiveness and escalate according to policy."
+  },
+  {
+    "question": "Antibiotics are intended to treat:",
+    "options": [
       "Susceptible bacterial infections",
       "Every viral infection",
       "All fungal infections",
-      "High blood pressure",
+      "High blood pressure"
     ],
-    answer: 0,
-    explanation:
-      "Antibiotics target susceptible bacteria and do not treat every infection type.",
+    "answer": 0,
+    "explanation": "Antibiotics target susceptible bacteria and do not treat every infection type."
   },
   {
-    question: "Which class is used against viral infections?",
-    options: ["Antivirals", "Antifungals", "Diuretics", "Beta blockers"],
-    answer: 0,
-    explanation:
-      "Antiviral medications act against specific viruses or viral processes.",
+    "question": "Which class is used against viral infections?",
+    "options": [
+      "Antivirals",
+      "Antifungals",
+      "Diuretics",
+      "Beta blockers"
+    ],
+    "answer": 0,
+    "explanation": "Antiviral medications act against specific viruses or viral processes."
   },
   {
-    question: "Why should suffix recognition be used cautiously?",
-    options: [
-      "Suffixes are never useful",
-      "Exceptions and combination products exist",
-      "Generic names have no patterns",
-      "Brand names always show the class",
+    "question": "An order lists a combination tablet containing an unfamiliar drug name. One component has a familiar stem. What is the safest next step?",
+    "options": [
+      "Apply the known component's precautions to the entire tablet without further review",
+      "Verify only the total tablet strength",
+      "Identify and verify both active ingredients, doses, indications and precautions before proceeding",
+      "Classify the tablet using whichever component appears first"
     ],
-    answer: 1,
-    explanation:
-      "Name stems are helpful clues, but exceptions and combination products make full verification necessary.",
+    "answer": 2,
+    "explanation": "Combination products contain multiple active ingredients; each component and the full order need verification."
   },
   {
-    question: "Which statement about medications in the same class is most accurate?",
-    options: [
-      "They are always identical in dose and duration",
-      "They may share effects but still differ in important details",
-      "They always have the same route",
-      "They never share adverse effects",
+    "question": "Two beta blockers are listed in a formulary. What information is necessary before assuming they are interchangeable?",
+    "options": [
+      "Only whether both are oral tablets",
+      "Only whether both names end in -olol",
+      "Only whether both can lower blood pressure",
+      "The specific agent, formulation, dose, indications and applicable substitution authorization"
     ],
-    answer: 1,
-    explanation:
-      "Class members can share mechanisms or effects while differing in selectivity, duration, route, dose, and approved uses.",
+    "answer": 3,
+    "explanation": "Class similarity does not establish dose equivalence or authorization to substitute."
   },
   {
-    question: "What is the safest use of drug-class knowledge?",
-    options: [
-      "Use it to organize learning and anticipate patterns, then verify the individual drug",
-      "Use it to skip reading the label",
-      "Assume every class member is interchangeable",
-      "Use it to change an ordered medication",
+    "question": "A new medication has a familiar class, but the patient reports a prior serious reaction to a drug in that class. What should the learner do?",
+    "options": [
+      "Pause and clarify the reaction, individual drug and verified order with the appropriate clinician or pharmacist",
+      "Conclude that reactions cannot occur with another class member",
+      "Assume all class members are contraindicated without reviewing the specific reaction",
+      "Proceed after confirming only the medication's usual indication"
     ],
-    answer: 0,
-    explanation:
-      "Class knowledge supports recognition and reasoning, but the individual drug and verified order must guide practice.",
-  },
+    "answer": 0,
+    "explanation": "Class knowledge supports risk recognition, but the individual medication and reaction must be evaluated before proceeding."
+  }
 ];
 
 export const moduleTwoSources = [
@@ -816,148 +846,176 @@ export const moduleThreeScenarios = [
 
 export const moduleThreeQuestions = [
   {
-    question: "ACE inhibitors and ARBs generally help lower blood pressure by:",
-    options: [
+    "question": "ACE inhibitors and ARBs generally help lower blood pressure by:",
+    "options": [
       "Keeping blood vessels from narrowing",
       "Increasing sodium retention",
       "Increasing clot formation",
-      "Raising heart rate",
+      "Raising heart rate"
     ],
-    answer: 0,
-    explanation:
-      "ACE inhibitors and ARBs affect the renin-angiotensin system and help reduce vessel narrowing.",
+    "answer": 0,
+    "explanation": "ACE inhibitors and ARBs affect the renin-angiotensin system and help reduce vessel narrowing."
   },
   {
-    question: "Which medication is an ARB?",
-    options: ["Losartan", "Lisinopril", "Metoprolol", "Amlodipine"],
-    answer: 0,
-    explanation:
-      "Losartan is an angiotensin II receptor blocker, or ARB.",
-  },
-  {
-    question: "Which symptom is commonly associated with ACE inhibitors?",
-    options: ["Dry cough", "Blue urine", "Improved night vision", "Hair growth"],
-    answer: 0,
-    explanation:
-      "A dry cough is a recognized common effect of ACE inhibitors.",
-  },
-  {
-    question: "Beta blockers commonly:",
-    options: [
-      "Slow heart rate and reduce force of contraction",
-      "Increase heart rate",
-      "Dissolve blood clots immediately",
-      "Increase sodium and water retention as their main purpose",
+    "question": "Which medication is an ARB?",
+    "options": [
+      "Losartan",
+      "Lisinopril",
+      "Metoprolol",
+      "Amlodipine"
     ],
-    answer: 0,
-    explanation:
-      "Beta blockers reduce beta-receptor stimulation and commonly slow the heart.",
+    "answer": 0,
+    "explanation": "Losartan is an angiotensin II receptor blocker, or ARB."
   },
   {
-    question: "Which medication is a beta blocker?",
-    options: ["Metoprolol", "Losartan", "Amlodipine", "Atorvastatin"],
-    answer: 0,
-    explanation:
-      "Metoprolol is a beta blocker.",
-  },
-  {
-    question: "Which medication is a calcium channel blocker?",
-    options: ["Amlodipine", "Furosemide", "Warfarin", "Lisinopril"],
-    answer: 0,
-    explanation:
-      "Amlodipine is a calcium channel blocker.",
-  },
-  {
-    question: "Ankle swelling is a common safety theme with which class?",
-    options: [
-      "Calcium channel blockers",
-      "Statins only",
-      "Antibiotics only",
-      "Antivirals only",
+    "question": "A patient reports persistent dry cough after starting lisinopril, without fever or breathing difficulty. What is the best response?",
+    "options": [
+      "Assume the cough is unrelated because blood pressure improved",
+      "Recognize a possible ACE-inhibitor effect, assess other causes and report for review",
+      "Treat it as proof that the patient has worsening heart failure",
+      "Assume it establishes an allergy to all cardiovascular medicines"
     ],
-    answer: 0,
-    explanation:
-      "Ankle or peripheral swelling is a recognized effect of some calcium channel blockers.",
+    "answer": 1,
+    "explanation": "ACE inhibitors can cause dry cough; evaluate other causes and report for clinician review."
   },
   {
-    question: "What is the general purpose of a diuretic?",
-    options: [
+    "question": "Before scheduled metoprolol, a patient has a pulse of 48/min and new lightheadedness. Which action is most appropriate?",
+    "options": [
+      "Administer as scheduled because the medication was previously tolerated",
+      "Recheck only at the next routine vital-sign round",
+      "Assess promptly and review the ordered hold parameters or clarify with the responsible clinician before administration",
+      "Administer a reduced dose based on the pulse alone"
+    ],
+    "answer": 2,
+    "explanation": "Beta blockers may slow the pulse; symptomatic bradycardia requires timely assessment and order or policy review. Do not invent a dose adjustment."
+  },
+  {
+    "question": "Which medication is a beta blocker?",
+    "options": [
+      "Metoprolol",
+      "Losartan",
+      "Amlodipine",
+      "Atorvastatin"
+    ],
+    "answer": 0,
+    "explanation": "Metoprolol is a beta blocker."
+  },
+  {
+    "question": "Which medication is a calcium channel blocker?",
+    "options": [
+      "Amlodipine",
+      "Furosemide",
+      "Warfarin",
+      "Lisinopril"
+    ],
+    "answer": 0,
+    "explanation": "Amlodipine is a calcium channel blocker."
+  },
+  {
+    "question": "A patient taking amlodipine reports new ankle swelling. Which response best distinguishes a possible adverse effect from worsening disease?",
+    "options": [
+      "Assess swelling, weight, breathing and other symptoms, then report the change",
+      "Assume the swelling is harmless because it is a known effect",
+      "Assume it proves the patient needs an additional diuretic",
+      "Assume it proves a venous clot without further assessment"
+    ],
+    "answer": 0,
+    "explanation": "Peripheral edema can occur with amlodipine but other causes should be assessed, particularly if symptoms are new or worsening."
+  },
+  {
+    "question": "What is the general purpose of a diuretic?",
+    "options": [
       "Remove extra sodium and water",
       "Increase clot formation",
       "Raise cholesterol",
-      "Slow bacterial growth",
+      "Slow bacterial growth"
     ],
-    answer: 0,
-    explanation:
-      "Diuretics increase the removal of sodium and water and can reduce fluid volume.",
+    "answer": 0,
+    "explanation": "Diuretics increase the removal of sodium and water and can reduce fluid volume."
   },
   {
-    question: "Which medication is a loop diuretic?",
-    options: ["Furosemide", "Metoprolol", "Nitroglycerin", "Clopidogrel"],
-    answer: 0,
-    explanation:
-      "Furosemide is a loop diuretic.",
-  },
-  {
-    question: "Which information is especially useful when monitoring fluid status?",
-    options: [
-      "Daily weight trend",
-      "Favorite color",
-      "Room number",
-      "Shoe brand",
+    "question": "Which medication is a loop diuretic?",
+    "options": [
+      "Furosemide",
+      "Metoprolol",
+      "Nitroglycerin",
+      "Clopidogrel"
     ],
-    answer: 0,
-    explanation:
-      "Daily weight trends can help identify changes in fluid balance.",
+    "answer": 0,
+    "explanation": "Furosemide is a loop diuretic."
   },
   {
-    question: "Nitroglycerin belongs to which general medication group?",
-    options: ["Nitrates", "Statins", "Diuretics", "Antibiotics"],
-    answer: 0,
-    explanation:
-      "Nitroglycerin is a nitrate used in angina management.",
-  },
-  {
-    question: "Which effect is common with nitrates?",
-    options: ["Headache and dizziness", "High fever", "Increased clotting", "High cholesterol"],
-    answer: 0,
-    explanation:
-      "Vasodilation from nitrates can contribute to headache, dizziness, and low blood pressure.",
-  },
-  {
-    question: "Which medication is a statin?",
-    options: ["Atorvastatin", "Apixaban", "Nitroglycerin", "Furosemide"],
-    answer: 0,
-    explanation:
-      "Atorvastatin is an HMG-CoA reductase inhibitor, commonly called a statin.",
-  },
-  {
-    question: "Which symptom should be reported when taking a statin?",
-    options: [
-      "Unexplained muscle pain or weakness",
-      "Normal hunger before lunch",
-      "A preference for cold water",
-      "A stable pulse",
+    "question": "A patient taking furosemide for heart failure reports a three-pound overnight weight gain, increased ankle swelling and new shortness of breath. What is the best response?",
+    "options": [
+      "Assume fluid balance is stable because the diuretic is prescribed",
+      "Assess for dehydration and defer assessment of breathing",
+      "Wait for the next routine weight measurement before reporting",
+      "Suspect worsening congestion, assess promptly and escalate according to the care plan"
     ],
-    answer: 0,
-    explanation:
-      "Unexplained muscle pain or weakness can be an important statin safety concern.",
+    "answer": 3,
+    "explanation": "An abrupt weight increase with edema and dyspnea may indicate worsening fluid retention. Do not independently change the prescribed dose; severe breathing difficulty needs emergency evaluation."
   },
   {
-    question: "Which finding is most concerning in a patient taking an anticoagulant?",
-    options: [
-      "Black stools and weakness",
-      "A normal appetite",
-      "Clear urine",
-      "A stable temperature",
+    "question": "Nitroglycerin belongs to which general medication group?",
+    "options": [
+      "Nitrates",
+      "Statins",
+      "Diuretics",
+      "Antibiotics"
     ],
-    answer: 0,
-    explanation:
-      "Black stools and weakness may suggest gastrointestinal bleeding and require prompt evaluation.",
+    "answer": 0,
+    "explanation": "Nitroglycerin is a nitrate used in angina management."
   },
+  {
+    "question": "After prescribed nitroglycerin, a patient becomes dizzy and has a markedly lower blood pressure. Which finding is most relevant?",
+    "options": [
+      "A lower heart rate is the only relevant measure",
+      "Vasodilation can lower blood pressure; assess the patient and escalate per protocol",
+      "The dizziness confirms the angina has resolved",
+      "The blood pressure is irrelevant if the patient has a headache"
+    ],
+    "answer": 1,
+    "explanation": "Nitrates cause vasodilation, which can lead to hypotension. Assess symptoms and vital signs and follow the clinical protocol."
+  },
+  {
+    "question": "Which medication is a statin?",
+    "options": [
+      "Atorvastatin",
+      "Apixaban",
+      "Nitroglycerin",
+      "Furosemide"
+    ],
+    "answer": 0,
+    "explanation": "Atorvastatin is an HMG-CoA reductase inhibitor, commonly called a statin."
+  },
+  {
+    "question": "A patient taking atorvastatin reports new unexplained muscle weakness and dark urine. What should the learner do?",
+    "options": [
+      "Reassure the patient if the cholesterol level is improved",
+      "Attribute the symptoms to exertion without assessment",
+      "Recognize possible serious medication-related muscle injury and seek urgent clinical evaluation",
+      "Delay reporting until the next lipid panel"
+    ],
+    "answer": 2,
+    "explanation": "New muscle symptoms and dark urine can indicate serious adverse effects and require urgent assessment rather than independent changes to the prescription."
+  },
+  {
+    "question": "A patient taking apixaban reports black, tarry stools, dizziness and weakness. What is the safest response?",
+    "options": [
+      "Treat this as possible significant bleeding and arrange immediate clinical evaluation",
+      "Record the findings for the next routine medication review",
+      "Assume the stool change is expected during anticoagulation",
+      "Use a routine bruise check instead of assessing the symptoms"
+    ],
+    "answer": 0,
+    "explanation": "Tarry stools with dizziness and weakness can indicate serious bleeding; urgent evaluation is needed. Medication changes require the responsible clinician."
+  }
 ];
 
 export const moduleThreeSources = [
+  {label: "American Heart Association: Heart failure changes to report", href: "https://www.heart.org/en/health-topics/heart-failure/living-with-heart-failure-and-managing-advanced-hf/physical-changes-to-report-for-heart-failure"},
+  {label: "MedlinePlus: Apixaban", href: "https://medlineplus.gov/druginfo/meds/a613032.html"},
+  {label: "MedlinePlus: Atorvastatin", href: "https://medlineplus.gov/druginfo/meds/a600045.html"},
   {
     label: "FDA: High Blood Pressure Medicines",
     href: "https://www.fda.gov/consumers/womens-health-topics/high-blood-pressure",
