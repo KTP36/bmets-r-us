@@ -109,6 +109,33 @@ const server=http.createServer((req,res)=>{
   await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-mission-05-draft-v1','{"stage":3}'));await reload();await heading('Welcome to the bench');
   await p.evaluate(()=>localStorage.removeItem('medskillbuilder-alaris-progress-v1'));await reload();await p.locator('#msb-lock').waitFor();assert.equal(await screen.isVisible(),false);
  });
+
+ for(const width of [1280,390])await test('alaris-six-resume-remediation-restart-'+width,async p=>{
+  await p.setViewportSize({width,height:900});
+  const url='/alaris/Alaris-Mission-06-Guided.html',screen=p.locator('#panel');
+  const reload=()=>p.reload({waitUntil:'domcontentloaded'});
+  const click=name=>screen.getByRole('button',{name,exact:true}).click();
+  const heading=name=>screen.getByRole('heading',{name,exact:true}).waitFor();
+  await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await screen.isVisible(),false);
+  await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify(Object.fromEntries([1,2,3,4,5].map(n=>[n,{complete:true}])))));
+  await reload();assert.match(await p.locator('details').textContent(),/exact device model, software revision and test configuration/);assert.doesNotMatch(await p.locator('details').textContent(),/2022 table/);
+  await click('Start mission →');await click('Continue →');await reload();await heading('Electrical safety');assert.match(await p.locator('#status').innerText(),/Station 2 of 5/);
+  for(let i=0;i<3;i++)await click('Continue →');await click('Begin assessment');
+  const snapshot=()=>p.evaluate(()=>({queue,pos,tiles,order:opts.map(o=>o.i),selected,submitted,mastered:[...mastered]}));
+  const answer=async correct=>{const index=await p.evaluate(correct=>opts.findIndex(o=>correct?o.i===Q[queue[pos]].c:o.i!==Q[queue[pos]].c),correct);await screen.locator('input[type=radio]').nth(index).check();await click('Submit answer')};
+  await answer(false);const before=await snapshot();await reload();assert.deepEqual(await snapshot(),before);await screen.getByText('Not quite',{exact:true}).waitFor();await click('Next question →');
+  await answer(true);const after=await snapshot();await reload();assert.deepEqual(await snapshot(),after);await click('Next question →');
+  for(let i=2;i<25;i++){await answer(true);await click(i===24?'View results':'Next question →')}
+  await heading('Keep building mastery');assert.match(await screen.innerText(),/Overall mastery: 24 \/ 25/);
+  await reload();await heading('Keep building mastery');await click('Retake missed questions');await answer(true);await click('View results');await heading('Mission complete');
+  await screen.getByRole('link',{name:'Continue to Mission 7 →'}).waitFor();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[6].complete),true);
+  await reload();await heading('Mission complete');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).click();await heading('Your assignment');
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[6].complete),true);
+  await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-mission-06-draft-v1','{"phase":3}'));await reload();await heading('Your assignment');
+  await p.evaluate(()=>localStorage.removeItem('medskillbuilder-alaris-progress-v1'));await reload();await p.locator('#msb-lock').waitFor();assert.equal(await screen.isVisible(),false);
+ });
+ try{const {moduleTwoQuestions, moduleThreeQuestions}=await import('../src/academy/medication/medicationAcademyData.js');for(const q of [moduleTwoQuestions,moduleThreeQuestions]){assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&new Set(x.options).size===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/package color only|blue urine|shoe brand|favorite color/i)}assert.match(moduleTwoQuestions[1].options[moduleTwoQuestions[1].answer],/verify/);assert.match(moduleThreeQuestions[9].options[moduleThreeQuestions[9].answer],/escalate/);assert.match(moduleThreeQuestions[14].options[moduleThreeQuestions[14].answer],/immediate clinical evaluation/);passed++;console.log('PASS medication-class-and-cardiovascular-assessment')}catch(e){failed++;console.error('FAIL medication-class-and-cardiovascular-assessment',e)}
  try{const {moduleOneQuestions:q}=await import('../src/academy/medication/medicationAcademyData.js');assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/ask another student to guess|administer half of each/i);passed++;console.log('PASS medication-safety-assessment')}catch(e){failed++;console.error('FAIL medication-safety-assessment',e)}
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
