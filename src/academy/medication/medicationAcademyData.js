@@ -846,12 +846,12 @@ export const moduleThreeScenarios = [
 
 export const moduleThreeQuestions = [
   {
-    "question": "ACE inhibitors and ARBs generally help lower blood pressure by:",
+    "question": "A patient with hypertension is prescribed an ACE inhibitor. Which effect is shared with ARBs and helps explain the reduction in blood pressure?",
     "options": [
-      "Keeping blood vessels from narrowing",
-      "Increasing sodium retention",
-      "Increasing clot formation",
-      "Raising heart rate"
+      "Reducing angiotensin II-mediated vasoconstriction",
+      "Increasing renal sodium reabsorption",
+      "Directly blocking cardiac beta-1 receptors",
+      "Directly inhibiting calcium entry into vascular smooth muscle"
     ],
     "answer": 0,
     "explanation": "ACE inhibitors and ARBs affect the renin-angiotensin system and help reduce vessel narrowing."
@@ -923,12 +923,12 @@ export const moduleThreeQuestions = [
     "explanation": "Peripheral edema can occur with amlodipine but other causes should be assessed, particularly if symptoms are new or worsening."
   },
   {
-    "question": "What is the general purpose of a diuretic?",
+    "question": "A patient with fluid overload is prescribed a loop diuretic. Which effect directly addresses the excess fluid volume?",
     "options": [
-      "Remove extra sodium and water",
-      "Increase clot formation",
-      "Raise cholesterol",
-      "Slow bacterial growth"
+      "Increase renal sodium and water excretion",
+      "Reduce platelet aggregation",
+      "Reduce hepatic cholesterol synthesis",
+      "Reduce cardiac rate through beta blockade"
     ],
     "answer": 0,
     "explanation": "Diuretics increase the removal of sodium and water and can reduce fluid volume."
