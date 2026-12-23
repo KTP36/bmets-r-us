@@ -566,12 +566,12 @@ export const moduleTwoQuestions = [
     "explanation": "Losartan is an ARB. Its mechanism differs from ACE inhibition, beta blockade and diuretic action."
   },
   {
-    "question": "Which medication is most likely a beta blocker?",
+    "question": "A medication reconciliation lists four cardiovascular medicines. Which one should prompt review of beta-blocker-specific heart rate monitoring?",
     "options": [
       "Metoprolol",
       "Lisinopril",
       "Atorvastatin",
-      "Omeprazole"
+      "Diltiazem"
     ],
     "answer": 0,
     "explanation": "Metoprolol is a beta blocker; its -olol ending is a useful clue."
@@ -588,12 +588,12 @@ export const moduleTwoQuestions = [
     "explanation": "Lisinopril is an ACE inhibitor and ends in the common -pril stem."
   },
   {
-    "question": "Which medication is most likely a statin?",
+    "question": "A patient begins treatment to reduce LDL cholesterol through inhibition of HMG-CoA reductase. Which listed medication matches this mechanism?",
     "options": [
       "Losartan",
       "Atorvastatin",
-      "Metformin",
-      "Albuterol"
+      "Ezetimibe",
+      "Fenofibrate"
     ],
     "answer": 1,
     "explanation": "Atorvastatin is an HMG-CoA reductase inhibitor, commonly called a statin."
