@@ -522,7 +522,7 @@ export const moduleTwoQuestions = [
     "explanation": "Pharmacologic classes may reflect mechanism, physiologic effects, chemical structure, or combinations. The established classification should be verified."
   },
   {
-    "question": "A learner recognizes the -olol stem in carvedilol. How should that clue be used?",
+    "question": "A learner notices that carvedilol has a name resembling other beta blockers. How should that clue be used?",
     "options": [
       "Treat it as evidence that carvedilol and metoprolol have equivalent doses",
       "Use it to infer that the medicine has no relevant contraindications",
@@ -800,9 +800,9 @@ export const moduleThreeLessons = [
       question: "Which finding is especially important when reviewing an anticoagulant or antiplatelet medicine?",
       options: [
         "Unusual bleeding or bruising",
-        "Package color",
-        "Hair length",
-        "Room temperature only",
+        "Isolated mild ankle swelling",
+        "Gradual increase in LDL cholesterol",
+        "Persistent dry cough without bleeding",
       ],
       answer: 0,
       explanation:
