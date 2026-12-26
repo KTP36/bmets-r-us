@@ -137,5 +137,51 @@ const server=http.createServer((req,res)=>{
  });
  try{const {moduleTwoQuestions, moduleThreeQuestions}=await import('../src/academy/medication/medicationAcademyData.js');for(const q of [moduleTwoQuestions,moduleThreeQuestions]){assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&new Set(x.options).size===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/package color only|blue urine|shoe brand|favorite color/i)}assert.match(moduleTwoQuestions[1].options[moduleTwoQuestions[1].answer],/verify/);assert.match(moduleThreeQuestions[9].options[moduleThreeQuestions[9].answer],/escalate/);assert.match(moduleThreeQuestions[14].options[moduleThreeQuestions[14].answer],/immediate clinical evaluation/);passed++;console.log('PASS medication-class-and-cardiovascular-assessment')}catch(e){failed++;console.error('FAIL medication-class-and-cardiovascular-assessment',e)}
  try{const {moduleOneQuestions:q}=await import('../src/academy/medication/medicationAcademyData.js');assert.equal(q.length,15);assert(q.every(x=>x.options.length===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4&&x.explanation));assert.doesNotMatch(JSON.stringify(q),/ask another student to guess|administer half of each/i);passed++;console.log('PASS medication-safety-assessment')}catch(e){failed++;console.error('FAIL medication-safety-assessment',e)}
+
+ for(const width of [390,1280])await test('mission10-draft-'+width,async p=>{
+  await p.setViewportSize({width,height:844});
+  const url='/alaris/Alaris-Mission-10-Final-Mastery.html', key='medskillbuilder-alaris-mission10-draft-v1', progress='medskillbuilder-alaris-progress-v1';
+  await go(p,url);await p.getByText('Mission 10 is locked',{exact:true}).waitFor();
+  await p.evaluate(k=>localStorage.setItem(k,JSON.stringify(Object.fromEntries(Array.from({length:9},(_,i)=>[i+1,{complete:true}])))),progress);
+  await p.reload();await p.getByRole('button',{name:'Begin assessment'}).click();
+  const firstPrompt=await p.locator('#panel > p').first().innerText();
+  await p.reload();assert.equal(await p.locator('#panel > p').first().innerText(),firstPrompt);
+  const answer=async correct=>p.evaluate(ok=>{const q=Q[queue[pos]];[...document.querySelectorAll('#panel .option')].find(b=>b.textContent===q.o[ok?0:1]).click();[...document.querySelectorAll('#panel button')].find(b=>b.textContent==='Submit answer').click()},correct);
+  await answer(false);
+  await p.reload();assert.match(await p.locator('#panel .feedback').innerText(),/Not quite/);
+  assert.match(await p.locator('#status').innerText(),/Mastered 0\/50.*0\/1 answered/);
+  await p.getByRole('button',{name:'Continue',exact:true}).click();
+  await answer(true);await p.reload();assert.match(await p.locator('#status').innerText(),/Mastered 1\/50.*1\/2 answered/);
+  await p.getByRole('button',{name:'Continue',exact:true}).click();
+  await p.evaluate(()=>{while(pos<queue.length){const q=Q[queue[pos]];[...document.querySelectorAll('#panel .option')].find(b=>b.textContent===q.o[0]).click();[...document.querySelectorAll('#panel button')].find(b=>b.textContent==='Submit answer').click();[...document.querySelectorAll('#panel button')].find(b=>b.textContent==='Continue').click()}});
+  await p.reload();assert.match(await p.locator('#panel').innerText(),/First-attempt accuracy: 49\/50. Final mastery: 49\/50/);
+  await p.getByRole('button',{name:'Retake missed questions'}).click();
+  await p.reload();assert.match(await p.locator('#panel small').innerText(),/QUESTION 1 OF 1/);
+  await answer(true);await p.reload();await p.getByRole('button',{name:'Continue',exact:true}).click();
+  await p.getByText('100% mastery achieved',{exact:true}).waitFor();
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[10].firstScore,progress),49);
+  await p.reload();await p.getByText('100% mastery achieved',{exact:true}).waitFor();
+  p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Retake all',exact:true}).click();
+  assert.match(await p.locator('#status').innerText(),/Mastered 0\/50/);
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[10].firstScore,progress),49);
+  await p.evaluate(k=>localStorage.setItem(k,'{bad data'),key);await p.reload();
+  await p.getByRole('button',{name:'Begin assessment'}).waitFor();
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
+  await p.getByRole('button',{name:'Begin assessment'}).click();
+  await p.evaluate(k=>localStorage.removeItem(k),progress);await p.reload();
+  await p.getByText('Mission 10 is locked',{exact:true}).waitFor();
+ });
+ await test('ekg-irregular-rate-and-asystole',async p=>{
+  await go(p,'/how-to-read-ekg.html');const body=await p.locator('body').innerText();
+  assert.match(body,/eight QRS complexes in six seconds/);assert.match(body,/80 beats per minute/);
+  assert.match(body,/flat monitor trace alone does not establish asystole/);assert.match(body,/nonshockable rhythms/);
+ });
+ await test('open-switch-voltage-versus-resistance',async p=>{
+  await go(p,'/short-vs-open-circuits.html');
+  const count=await p.evaluate(()=>bank.length);assert.equal(count,9);
+  await p.evaluate(()=>{while(pos<7){const item=queue[pos];[...document.querySelectorAll('#quiz .choices button')][item[2]].click();document.getElementById('next').click()}});
+  await p.getByRole('button',{name:'Both readings are consistent with an open switch in the stated setups'}).click();
+  assert.match(await p.locator('#feedback').innerText(),/Never use resistance mode on an energized circuit/);
+ });
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
