@@ -183,5 +183,29 @@ const server=http.createServer((req,res)=>{
   await p.getByRole('button',{name:'Both readings are consistent with an open switch in the stated setups'}).click();
   assert.match(await p.locator('#feedback').innerText(),/Never use resistance mode on an energized circuit/);
  });
+
+ for(const width of [390,1280])for(const mission of [7,8,9])await test('alaris-'+mission+'-resume-remediation-'+width,async p=>{
+  await p.setViewportSize({width,height:844});
+  const files={7:'Alaris-Mission-07-Technical-Lab-V2.html',8:'Alaris-Mission-08-Diagnostic-Lab.html',9:'Alaris-Mission-09-Service-Calls.html'},progress='medskillbuilder-alaris-progress-v1',draft='medskillbuilder-alaris-mission-0'+mission+'-draft-v1',url='/alaris/'+files[mission];
+  await go(p,url);await p.getByText('Mission '+mission+' is locked',{exact:true}).waitFor();
+  await p.evaluate(({progress,mission})=>localStorage.setItem(progress,JSON.stringify(Object.fromEntries(Array.from({length:mission-1},(_,i)=>[i+1,{complete:true}])))),{progress,mission});await p.reload();
+  const choose=async correct=>p.evaluate(({mission,correct})=>{const opts=mission===7?S[i][6]:mission===8?S[i][4]:C[i][3][j][1],key=mission===7?S[i][7]:0;const answer=opts[correct?key:(key+1)%4];[...document.querySelectorAll('#panel .option')].find(b=>b.textContent===answer).click();[...document.querySelectorAll('#panel button')].find(b=>b.textContent==='Submit decision').click()},{mission,correct});
+  const heading=await p.locator('#panel h2').first().innerText();
+  await choose(false);await p.reload();assert.match(await p.locator('#panel .feedback').innerText(),/try again|Not yet/);
+  await p.getByRole('button',{name:mission===9?'Retry decision':'Retry station',exact:true}).click();await p.reload();assert.equal(await p.locator('#panel h2').first().innerText(),heading);
+  await choose(true);await p.reload();assert.match(await p.locator('#panel .feedback').innerText(),/Correct/);
+  await p.getByRole('button',{name:mission===7?'Continue to next station':'Continue',exact:true}).click();await p.reload();assert.match(await p.locator('#status').innerText(),/^1 \/ /);
+  const total=mission===7?10:mission===8?12:20;
+  for(let k=1;k<total;k++){await choose(true);if(mission!==7||k<total-1)await p.getByRole('button',{name:mission===7?'Continue to next station':'Continue',exact:true}).click()}
+  await p.getByText('Mission complete — 100% mastery',{exact:true}).waitFor();
+  await p.reload();await p.getByText('Mission complete — 100% mastery',{exact:true}).waitFor();
+  assert.equal(await p.evaluate(({progress,mission})=>JSON.parse(localStorage.getItem(progress))[mission].complete,{progress,mission}),true);
+  if(mission===9)assert.match(await p.locator('#panel').innerText(),/First-attempt correct: 19 \/ 20. Total attempts: 21/);
+  p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).click();assert.match(await p.locator('#status').innerText(),/^0 \/ /);
+  assert.equal(await p.evaluate(({progress,mission})=>JSON.parse(localStorage.getItem(progress))[mission].complete,{progress,mission}),true);
+  await p.evaluate(d=>localStorage.setItem(d,'{malformed'),draft);await p.reload();assert.match(await p.locator('#status').innerText(),/^0 \/ /);
+  assert.equal(await p.evaluate(d=>localStorage.getItem(d),draft),null);
+  await choose(true);await p.evaluate(k=>localStorage.removeItem(k),progress);await p.reload();await p.getByText('Mission '+mission+' is locked',{exact:true}).waitFor();
+ });
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
