@@ -207,5 +207,38 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.evaluate(d=>localStorage.getItem(d),draft),null);
   await choose(true);await p.evaluate(k=>localStorage.removeItem(k),progress);await p.reload();await p.getByText('Mission '+mission+' is locked',{exact:true}).waitFor();
  });
+
+ await test('abg-pao2-reference-context',async p=>{
+  await go(p,'/abg-normal-values.html');
+  const row=p.locator('tr').filter({has:p.getByText('PaO2',{exact:true})});
+  assert.match(await row.innerText(),/75 to 100 mm Hg.*adult, room air, near sea level/s);
+  assert.match(await row.innerText(),/altitude, delivered oxygen, and the reporting laboratory/);
+  const faq=p.getByRole('heading',{name:'What are normal ABG values?',exact:true}).locator('xpath=following-sibling::p[1]');
+  assert.match(await faq.innerText(),/near sea level while breathing room air/);
+  assert.match(await faq.innerText(),/reference interval, altitude, and the amount of supplemental oxygen/);
+  const faqJson=await p.evaluate(()=>[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent)).find(x=>x['@type']==='FAQPage'));
+  const answer=faqJson.mainEntity.find(x=>x.name==='What are normal ABG values?').acceptedAnswer.text;
+  assert.match(answer,/near sea level while breathing room air/);
+  assert.match(answer,/reference interval, altitude, and the amount of supplemental oxygen/);
+  assert.equal(await p.locator('a[href="https://medlineplus.gov/ency/article/003855.htm"]').count(),1);
+ });
+ await test('capacitor-q20-tolerance-and-grading',async p=>{
+  await go(p,'/capacitor-quiz.html');
+  assert.equal(await p.locator('#questions fieldset').count(),25);
+  assert.equal(await p.evaluate(()=>questions.length===explanations.length),true);
+  const q=p.locator('#questions fieldset').nth(19);
+  assert.match(await q.locator('legend').innerText(),/100 µF.*±20%.*72 µF/);
+  await p.evaluate(()=>questions.forEach((item,i)=>document.querySelector('input[name="q'+i+'"][value="'+(i===19?'c':item[4])+'"]').click()));
+  await p.getByRole('button',{name:'Submit Quiz'}).click();
+  assert.equal(await p.locator('#scoreHeading').innerText(),'Your Score: 24 / 25');
+  const review=p.locator('.review-item').nth(19);
+  assert.match(await review.innerText(),/Incorrect.*below tolerance/s);
+  assert.match(await review.innerText(),/80–120 µF/);
+  assert.match(await review.innerText(),/continuity check cannot establish capacitance/i);
+  await q.getByRole('radio',{name:'No — the measured capacitance is below tolerance'}).check();
+  await p.getByRole('button',{name:'Submit Quiz'}).click();
+  assert.equal(await p.locator('#scoreHeading').innerText(),'Your Score: 25 / 25');
+  assert.match(await review.innerText(),/Correct — Correct answer:/);
+ });
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
