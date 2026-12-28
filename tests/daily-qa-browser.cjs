@@ -57,6 +57,36 @@ const server=http.createServer((req,res)=>{
    await p.locator('#submitQuiz').click();assert.match(await p.locator('#quizResult').innerText(),/15\/15/);assert.match(await p.locator('#quizResult').innerText(),/Assessment review/);await p.locator('#closeModule').click();
   }
  });
+
+ for(const width of [1280,390])await test('alaris-two-resume-remediation-restart-'+width,async p=>{
+  await p.setViewportSize({width,height:900});
+  const url='/alaris/Alaris-Mission-02-Guided.html',draft='medskillbuilder-alaris-mission-02-draft-v1',progress='medskillbuilder-alaris-progress-v1';
+  const reload=()=>p.reload({waitUntil:'domcontentloaded'});
+  const next=p.locator('#guideNext'),status=p.locator('#guideStatus'),panel=p.locator('#msb-guided-assessment');
+  await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
+  await p.evaluate(k=>localStorage.setItem(k,JSON.stringify({1:{complete:true}})),progress);
+  await reload();await next.click();await next.click();await reload();assert.match(await status.innerText(),/Station 2 of 7 · 1 completed/);
+  await p.locator('#guideBack').click();await reload();assert.match(await status.innerText(),/Station 1 of 7 · 1 completed/);
+  for(let i=0;i<7;i++)await next.click();
+  const current=()=>p.evaluate(()=>questions.find(q=>q[0]===document.querySelector('#msb-guided-assessment h2').textContent));
+  const answer=async ok=>{const q=await current();await p.locator('input[name=guided-answer][value="'+(ok?q[2]:(q[2]+1)%q[1].length)+'"]').check();await p.locator('#guideSubmit').click()};
+  const advance=()=>panel.getByRole('button',{name:/^(Continue to next question|View results)$/}).click();
+  await answer(false);await reload();assert.match(await status.innerText(),/Assessment · 1 of 11 answered/);
+  for(let i=1;i<11;i++){await answer(true);await advance()}
+  assert.match(await panel.innerText(),/Overall mastery: 10 \/ 11/);
+  await reload();await panel.getByRole('button',{name:'Retake missed questions'}).click();
+  await reload();assert.match(await status.innerText(),/Assessment · 0 of 1 answered/);
+  await answer(true);await reload();await panel.getByRole('link',{name:'Continue to Mission 3'}).waitFor();
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[2].complete,progress),true);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  p.once('dialog',d=>d.accept());await panel.getByRole('button',{name:'Restart mission',exact:true}).click();
+  await next.waitFor();assert.match(await status.innerText(),/Start here/);
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[2].complete,progress),true);
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),draft),null);
+  await p.evaluate(k=>localStorage.setItem(k,'{"stage":3}'),draft);await reload();assert.match(await status.innerText(),/Start here/);
+  await next.click();await p.evaluate(k=>localStorage.removeItem(k),progress);await reload();await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
+ });
+
  await test('alaris-four-model-reference-and-resume',async p=>{
   const url='/alaris/Alaris-Mission-04-Guided.html';await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await p.locator('#guideNext').isVisible(),false);
   await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify({1:{complete:true},2:{complete:true},3:{complete:true}})));
