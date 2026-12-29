@@ -86,6 +86,50 @@ const server=http.createServer((req,res)=>{
   await p.evaluate(k=>localStorage.setItem(k,'{"stage":3}'),draft);await reload();assert.match(await status.innerText(),/Start here/);
   await next.click();await p.evaluate(k=>localStorage.removeItem(k),progress);await reload();await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
  });
+ for(const width of [1280,390])await test('alaris-three-resume-remediation-restart-'+width,async p=>{
+  await p.setViewportSize({width,height:900});
+  const url='/alaris/Alaris-Mission-03-Guided.html',draft='medskillbuilder-alaris-mission-03-draft-v1',progress='medskillbuilder-alaris-progress-v1';
+  const reload=()=>p.reload({waitUntil:'domcontentloaded'});
+  const next=p.locator('#guideNext'),status=p.locator('#guideStatus'),panel=p.locator('#msb-guided-assessment');
+  await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
+  await p.evaluate(k=>localStorage.setItem(k,JSON.stringify({1:{complete:true}})),progress);await reload();await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
+  await p.evaluate(k=>localStorage.setItem(k,JSON.stringify({1:{complete:true},2:{complete:true}})),progress);
+  await reload();await next.click();await next.click();await reload();assert.match(await status.innerText(),/Station 2 of 7 · 1 completed/);
+  await p.locator('#guideBack').click();await reload();assert.match(await status.innerText(),/Station 1 of 7 · 1 completed/);
+  for(let i=0;i<7;i++)await next.click();
+  const current=()=>p.evaluate(()=>questions.find(q=>q[0]===document.querySelector('#msb-guided-assessment h2').textContent));
+  const answer=async ok=>{const q=await current();await p.locator('input[name=guided-answer][value="'+(ok?q[2]:(q[2]+1)%q[1].length)+'"]').check();await p.locator('#guideSubmit').click()};
+  const advance=()=>panel.getByRole('button',{name:/^(Continue to next question|View results)$/}).click();
+  await answer(false);await reload();assert.match(await status.innerText(),/Assessment · 1 of 13 answered/);
+  for(let i=1;i<13;i++){await answer(true);await advance()}
+  assert.match(await panel.innerText(),/Overall mastery: 12 \/ 13/);
+  await reload();await panel.getByRole('button',{name:'Retake missed questions'}).click();
+  await reload();assert.match(await status.innerText(),/Assessment · 0 of 1 answered/);
+  await answer(true);await reload();await panel.getByRole('link',{name:/Continue to Mission 4/}).waitFor();
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[3].complete,progress),true);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  p.once('dialog',d=>d.accept());await panel.getByRole('button',{name:'Restart mission',exact:true}).click();
+  await next.waitFor();assert.match(await status.innerText(),/Start here/);
+  assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k))[3].complete,progress),true);
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),draft),null);
+  await p.evaluate(k=>localStorage.setItem(k,'{"stage":3}'),draft);await reload();assert.match(await status.innerText(),/Start here/);
+  await next.click();await p.evaluate(k=>localStorage.removeItem(k),progress);await reload();await p.locator('#msb-lock').waitFor();assert.equal(await next.isVisible(),false);
+ });
+
+ await test('vital-signs-pulse-oximetry-limitations',async p=>{
+  await go(p,'/vital-signs-practice-quiz.html');
+  const bank=await p.evaluate(()=>questions);
+  const q=bank[14];assert.match(q.question,/cold hand.*unstable SpO₂/);assert.equal(q.answer,3);
+  assert.match(q.options[q.answer],/Assess the patient.*signal quality.*sensor placement.*escalate/);
+  assert.match(q.explanation,/motion, poor perfusion, sensor fit and skin pigmentation/i);
+  assert.match(q.explanation,/falsely high or low/);assert.match(q.explanation,/FDA Pulse Oximeter Basics/);
+  await p.locator('#startBtn').click();
+  for(let i=0;i<14;i++){await p.locator('.option-btn').nth(bank[i].answer).click();await p.locator('#nextBtn').click()}
+  await p.locator('.option-btn').nth(q.answer).click();
+  assert.match(await p.locator('#feedbackWrap').innerText(),/Correct!.*falsely high or low/s);
+  for(let i=15;i<bank.length;i++){await p.locator('#nextBtn').click();await p.locator('.option-btn').nth(bank[i].answer).click()}
+  await p.locator('#nextBtn').click();assert.equal(await p.locator('#scoreBig').innerText(),bank.length+' / '+bank.length);
+ });
 
  await test('alaris-four-model-reference-and-resume',async p=>{
   const url='/alaris/Alaris-Mission-04-Guided.html';await go(p,url);await p.locator('#msb-lock').waitFor();assert.equal(await p.locator('#guideNext').isVisible(),false);
