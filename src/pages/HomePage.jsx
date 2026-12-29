@@ -73,6 +73,35 @@ export default function HomePage({
         <p style={{ color: "#bae6fd", fontSize: 14, margin: 0 }}>
           Currently in development. Not yet available for public access.
         </p>
+        <a
+          href="https://www.reddit.com/user/Ktp_36/comments/1ywmymi/fellow_biomeds_what_would_you_want_in_a_virtual/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackSiteEvent?.("virtual_hospital_preview_click", {
+            source: "homepage_virtual_hospital",
+            target_url: "https://www.reddit.com/user/Ktp_36/comments/1ywmymi/fellow_biomeds_what_would_you_want_in_a_virtual/",
+          })}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 8,
+            boxSizing: "border-box",
+            minHeight: 44,
+            maxWidth: "100%",
+            marginTop: 18,
+            padding: "12px 18px",
+            borderRadius: 12,
+            background: "#fff",
+            color: "#12355b",
+            fontWeight: 800,
+            fontSize: 15,
+            textDecoration: "none",
+            textAlign: "center",
+          }}
+        >
+          <span aria-hidden="true">▶</span> Watch the preview on Reddit
+        </a>
       </section>
 
       <FeaturedAcademiesSection
