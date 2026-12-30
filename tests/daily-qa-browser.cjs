@@ -142,6 +142,11 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.locator('#guideNext').isDisabled(),true);
   for(const cb of await p.locator('#checks input').all())await cb.check();
   await p.reload({waitUntil:'domcontentloaded'});assert.equal(await p.locator('#checks input:checked').count(),4);await p.locator('#guideNext').click();
+  const occlusion=await p.evaluate(()=>Q.find(q=>q[0].includes('occlusion complaint without a visible obstruction')));
+  assert.equal(occlusion[2],1);
+  assert.match(occlusion[1][occlusion[2]],/compatible set and alarm conditions.*measure downstream pressure/);
+  assert.match(occlusion[3],/disc seating.*applicable alarm settings.*Compare measured pressure.*before concluding a sensor fault/);
+  assert.match(occlusion[3],/Do not bypass alarms/);
   const current=()=>p.evaluate(()=>Q.find(q=>q[0]===document.querySelector('#msb-guided-assessment h2').textContent));
   let q=await current();await p.locator('input[name=guided-answer][value="'+q[2]+'"]').check();await p.locator('#guideSubmit').click();
   await p.reload({waitUntil:'domcontentloaded'});assert.match(await p.locator('#guideStatus').innerText(),/1 of 12 answered/);
@@ -313,6 +318,33 @@ const server=http.createServer((req,res)=>{
   await p.getByRole('button',{name:'Submit Quiz'}).click();
   assert.equal(await p.locator('#scoreHeading').innerText(),'Your Score: 25 / 25');
   assert.match(await review.innerText(),/Correct — Correct answer:/);
+ });
+ for(const width of [390,1280])await test('terminology-dyspnea-versus-tachypnea-'+width,async p=>{
+  await p.setViewportSize({width,height:844});
+  await go(p,'/medical-terminology-practice.html');
+  for(const [mode,clue,correct,incorrect] of [
+    ['mixed','patient-reported symptom','Dyspnea','Tachypnea'],
+    ['clinical','measured respiratory rate?','Tachypnea','Dyspnea']
+  ]){
+    for(const chooseCorrect of [false,true]){
+      await p.locator('[data-mode="'+mode+'"]').click();
+      let found=false;
+      for(let i=0;i<8;i++){
+        const question=await p.locator('#quizQuestion').innerText();
+        if(question.includes(clue)&&question.includes('28 breaths/min')){
+          found=true;
+          await p.locator('#quizOptions .quiz-option').filter({hasText:chooseCorrect?correct:incorrect}).click();
+          assert.match(await p.locator('#quizFeedback').innerText(),chooseCorrect?/^Correct\./:/^Not quite\./);
+          assert.match(await p.locator('#quizFeedback').innerText(),/dyspnea/i);
+          assert.match(await p.locator('#quizFeedback').innerText(),/tachypnea/i);
+          assert.equal(await p.locator('#quizOptions .quiz-option.correct').getAttribute('aria-label'),correct+' — correct answer');
+        }else await p.locator('#quizOptions .quiz-option').first().click();
+        await p.locator('#quizNext').click();
+      }
+      assert.equal(found,true);
+      assert.match(await p.locator('#quizQuestion').innerText(),/Your Medical Terminology Practice Result/);
+    }
+  }
  });
  await browser.close();server.close();console.log(passed+' passed, '+failed+' failed');process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
