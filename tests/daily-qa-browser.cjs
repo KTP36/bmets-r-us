@@ -19,6 +19,12 @@ const server=http.createServer((req,res)=>{
   assert.match(body,/G1 and G2 alone do not establish CKD/);assert.match(body,/at least 3 months/);
   assert.equal(await p.locator('.question-card').count(),10);
   assert.equal(await p.locator('a[href*="medlineplus.gov/ency/article/003487"]').count(),1);
+  const troponin=p.locator('.question-card').filter({hasText:'6. A patient reports chest pressure'});
+  assert.equal(await troponin.count(),1);
+  assert.match(await troponin.locator('strong').innerText(),/assay-specific 99th percentile upper reference limit/);
+  assert.match(await troponin.locator('.answer-box').innerText(),/^Answer: B\..*acute myocardial injury.*ischemia/);
+  assert.match(await troponin.locator('.why-box').innerText(),/rise or fall.*99th percentile.*infarction requires acute injury plus evidence of acute myocardial ischemia.*alone does not establish infarction/);
+  assert.equal(await p.locator('a[href*="high-sensitivity-ctn-and-2021-chest-pain"]').count(),1);
  });
  for(const name of ['appointment-scheduling','billing','reimbursement','front-office'])await test('ma-sources-'+name,async p=>{
   const url='/medical-assistant-'+name+'.html';await go(p,url);
@@ -170,17 +176,22 @@ const server=http.createServer((req,res)=>{
   assert.match(await ref.textContent(),/PC Unit \(8015\) and Pump Module \(8100\)/);assert.doesNotMatch(await ref.textContent(),/8110|8120|2022 table/);
   assert.equal(await screen.locator('img').getAttribute('alt'),'Front view of an Alaris PC Unit with two attached Pump Modules');
   assert.doesNotMatch(JSON.stringify(await p.evaluate(()=>[stations,Q])),/IDA-5/);assert.match(JSON.stringify(await p.evaluate(()=>Q[4])),/IDA-6/);
+  const flow=await p.evaluate(()=>({station:stations.find(s=>s[0]==='Flow and volume measurement'),q:Q.find(q=>q[0].includes('47.5 mL/h')),total:Q.length}));
+  assert.equal(flow.total,15);assert.match(flow.station[1],/50 mL\/h.*47\.5 mL\/h.*-5%.*not a universal pass or fail/);
+  assert.equal(flow.q[2],3);assert.match(flow.q[1][3],/^-5%;.*model-specific acceptance limits/);
+  assert.match(flow.q[3],/\(47\.5 - 50\) \/ 50 × 100 = -5%.*does not establish a universal pass or fail/);
   await click('Start mission →');await click('Complete station · Next →');await reload();await heading('8015 PC Unit');assert.match(await p.locator('#status').innerText(),/9%/);
   for(let i=0;i<6;i++)await click('Complete station · Next →');
   await click('Complete station · Start PM →');await heading('Simulated PM checklist');
   const checks=screen.locator('input[type=checkbox]');for(let i=0;i<4;i++)await checks.nth(i).check();
   await reload();assert.equal(await screen.locator('input:checked').count(),4);assert.equal(await screen.getByRole('button',{name:'Begin assessment →'}).isDisabled(),true);
   for(let i=4;i<10;i++)await checks.nth(i).check();await click('Begin assessment →');
-  const answer=async correct=>{const k=await p.evaluate(()=>Q[queue[pos]][2]);await screen.locator('input[value="'+(correct?k:(k+1)%4)+'"]').check();await click('Submit answer')};
+  let flowFeedbackSeen=false;
+  const answer=async correct=>{const q=await p.evaluate(()=>Q[queue[pos]]);const k=q[2];await screen.locator('input[value="'+(correct?k:(k+1)%4)+'"]').check();await click('Submit answer');if(q[0].includes('47.5 mL/h')){const feedback=await screen.getByRole('status').innerText();assert.match(feedback,/\(47\.5 - 50\) \/ 50 × 100 = -5%/);assert.match(feedback,correct?/^Correct\./:/^Correct answer: -5%/);flowFeedbackSeen=true;}};
   await answer(false);await reload();assert.match(await screen.locator('.eyebrow').innerText(),/QUESTION 2 OF 15/);
   await answer(true);await reload();assert.match(await screen.locator('.eyebrow').innerText(),/QUESTION 3 OF 15/);assert.equal(await p.evaluate(()=>master.size),1);
   for(let i=2;i<15;i++){await answer(true);if(i<14)await click('Next question →');else await reload()}
-  await heading('Review and retry');assert.match(await screen.innerText(),/14 of 15 questions/);await click('Retake missed questions →');await answer(true);await reload();await heading('Mission mastered');
+  await heading('Review and retry');assert.match(await screen.innerText(),/14 of 15 questions/);await click('Retake missed questions →');await answer(true);await reload();await heading('Mission mastered');assert.equal(flowFeedbackSeen,true);
   await screen.getByRole('link',{name:'Continue to Mission 6 →'}).waitFor();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('medskillbuilder-alaris-progress-v1'))[5].complete),true);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'Restart mission',exact:true}).click();await heading('Welcome to the bench');
