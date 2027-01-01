@@ -38,6 +38,7 @@ const server=http.createServer((req,res)=>{
   for(let i=0;i<keys.length;i++)await fields.nth(i).locator('input[value='+keys[i]+']').check();
   await p.getByRole('button',{name:'Submit Quiz'}).click();assert.match(await p.locator('#scoreText').innerText(),/25 out of 25/);
   assert.equal(await p.locator('p[id^=review-q]:visible').count(),25);
+  const feedback=await p.locator('#review-q8').innerText();assert.match(feedback,/continuity threshold at that moment/);assert.match(feedback,/isolated, de-energized harness.*stable probe contact.*intermittent connection/);assert.match(feedback,/does not prove reliable continuity or load capacity/);
  });
  await test('ma-module-eight-assessment',async p=>{
   await go(p,'/medical-assistant-module-8.html');const fields=p.locator('fieldset.question');assert.equal(await fields.count(),15);
@@ -210,6 +211,12 @@ const server=http.createServer((req,res)=>{
   await p.evaluate(()=>localStorage.setItem('medskillbuilder-alaris-progress-v1',JSON.stringify(Object.fromEntries([1,2,3,4,5].map(n=>[n,{complete:true}])))));
   await reload();assert.match(await p.locator('details').textContent(),/exact device model, software revision and test configuration/);assert.doesNotMatch(await p.locator('details').textContent(),/2022 table/);
   await click('Start mission →');await click('Continue →');await reload();await heading('Electrical safety');assert.match(await p.locator('#status').innerText(),/Station 2 of 5/);
+  assert.match(await screen.innerText(),/strictly below 0\.5 Ω.*strictly below 300 µA.*example departmental limits/);
+  assert.match(await screen.innerText(),/leakage measurement.*test method.*equipment configuration.*applicable acceptance limit/);
+  assert.match(await screen.innerText(),/alone does not authorize return to service/);
+  const electrical=await p.evaluate(()=>Q.filter(q=>q.s.startsWith('Using the example departmental limits')));assert.equal(electrical.length,3);
+  const boundary=electrical.find(q=>q.v[0]==='0.50'&&q.v[1]==='300');assert.equal(boundary.c,3);assert.match(boundary.e,/Neither reading meets/);
+  const passing=electrical.find(q=>q.v[0]==='0.12');assert.equal(passing.c,0);assert.match(passing.e,/scenario-only criteria.*leakage measurement.*test method.*equipment configuration.*applicable acceptance limit.*alone do not authorize return to service/);
   for(let i=0;i<3;i++)await click('Continue →');await click('Begin assessment');
   const snapshot=()=>p.evaluate(()=>({queue,pos,tiles,order:opts.map(o=>o.i),selected,submitted,mastered:[...mastered]}));
   const answer=async correct=>{const index=await p.evaluate(correct=>opts.findIndex(o=>correct?o.i===Q[queue[pos]].c:o.i!==Q[queue[pos]].c),correct);await screen.locator('input[type=radio]').nth(index).check();await click('Submit answer')};
