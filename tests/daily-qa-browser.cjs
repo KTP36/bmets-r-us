@@ -273,6 +273,20 @@ const server=http.createServer((req,res)=>{
   assert.match(body,/eight QRS complexes in six seconds/);assert.match(body,/80 beats per minute/);
   assert.match(body,/flat monitor trace alone does not establish asystole/);assert.match(body,/nonshockable rhythms/);
  });
+ await test('ekg-cheat-sheet-asystole-signal-and-shockability',async p=>{
+  await go(p,'/ekg-rhythm-cheat-sheet.html');
+  const card=p.getByRole('heading',{name:'Asystole',exact:true}).locator('..');
+  const body=await card.innerText();
+  assert.match(body,/flat monitor trace alone does not establish asystole/);
+  assert.match(body,/Assess the patient and confirm signal integrity.*without delaying indicated resuscitation/);
+  assert.match(body,/asystole and pulseless electrical activity \(PEA\) are nonshockable rhythms/);
+  assert.match(body,/ventricular fibrillation \(VF\) and pulseless ventricular tachycardia \(pVT\) are shockable rhythms/);
+  assert.equal(await card.getByRole('link',{name:'2025 American Heart Association Adult Cardiac Arrest Algorithm'}).count(),1);
+ });
+ await test('browse-footer-copyright-year',async p=>{
+  await go(p,'/browse-all-practice.html');
+  assert.match(await p.locator('footer').innerText(),/© 2027 MedSkillBuilder LLC/);
+ });
  await test('open-switch-voltage-versus-resistance',async p=>{
   await go(p,'/short-vs-open-circuits.html');
   const count=await p.evaluate(()=>bank.length);assert.equal(count,9);
@@ -293,7 +307,23 @@ const server=http.createServer((req,res)=>{
   await choose(true);await p.reload();assert.match(await p.locator('#panel .feedback').innerText(),/Correct/);
   await p.getByRole('button',{name:mission===7?'Continue to next station':'Continue',exact:true}).click();await p.reload();assert.match(await p.locator('#status').innerText(),/^1 \/ /);
   const total=mission===7?10:mission===8?12:20;
-  for(let k=1;k<total;k++){await choose(true);if(mission!==7||k<total-1)await p.getByRole('button',{name:mission===7?'Continue to next station':'Continue',exact:true}).click()}
+  let pcaChecked=false;
+  for(let k=1;k<total;k++){
+   const pca=mission===7&&await p.locator('#panel h2').first().innerText()==='8120 PCA safety and dose requests';
+   if(pca){
+    const body=await p.locator('#panel').innerText();
+    assert.match(body,/signals a request, not proof of medication delivery/);
+    assert.match(body,/lockout conditions determine whether delivery is permitted/);
+    assert.match(body,/current controlled 8120 service documentation for the exact hardware\/software revision/);
+    assert.match(body,/security door and locking mechanism/);
+    assert.doesNotMatch(await p.locator('body').textContent(),/5B-3/);
+    assert.equal(await p.locator('details a[href*="Alaris_System_User_Manual_Approved.pdf"]').count(),1);
+   }
+   await choose(true);
+   if(pca){assert.match(await p.locator('#panel .feedback').innerText(),/successful request alone does not establish medication delivery/);pcaChecked=true;}
+   if(mission!==7||k<total-1)await p.getByRole('button',{name:mission===7?'Continue to next station':'Continue',exact:true}).click()
+  }
+  if(mission===7)assert.equal(pcaChecked,true);
   await p.getByText('Mission complete — 100% mastery',{exact:true}).waitFor();
   await p.reload();await p.getByText('Mission complete — 100% mastery',{exact:true}).waitFor();
   assert.equal(await p.evaluate(({progress,mission})=>JSON.parse(localStorage.getItem(progress))[mission].complete,{progress,mission}),true);
